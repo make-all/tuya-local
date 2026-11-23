@@ -125,7 +125,7 @@ class TuyaLocalDevice(object):
                             "tuyadevice": self._api,
                             "tuyadevicelock": self._api_lock,
                         }
-        except BaseException as e:
+        except Exception as e:
             _LOGGER.error(
                 "%s: %s while initialising device %s",
                 type(e).__name__,
@@ -278,7 +278,7 @@ class TuyaLocalDevice(object):
                         # let entities trigger off poll contents directly
                         try:
                             entity.on_receive(poll, full_poll)
-                        except BaseException as e:
+                        except Exception as e:
                             # Don't let exceptions thrown by the entities interrupt the communication loop
                             # Just log them and move on.
                             _LOGGER.exception(
@@ -287,13 +287,25 @@ class TuyaLocalDevice(object):
                                 entity.entity_id,
                                 e,
                             )
-
                         # clear non-persistant dps that were not in a full poll
                         if full_poll:
                             for dp in entity._config.dps():
                                 if not dp.persist and dp.id not in poll:
                                     self._cached_state.pop(dp.id, None)
-                        entity.schedule_update_ha_state()
+                        # HA clears hass on entities that it failed to add
+                        if entity.hass is None:
+                            continue
+                        # Writing the state evaluates the entity's properties,
+                        # so it can also throw exceptions.
+                        try:
+                            entity.schedule_update_ha_state()
+                        except Exception as e:
+                            _LOGGER.exception(
+                                "%s state update error for entity %s: %s",
+                                self.name,
+                                entity.entity_id,
+                                e,
+                            )
                 else:
                     _LOGGER.debug(
                         "%s received non data %s",
@@ -302,7 +314,7 @@ class TuyaLocalDevice(object):
                     )
             _LOGGER.warning("%s receive loop has terminated", self.name)
 
-        except BaseException as t:
+        except Exception as t:
             _LOGGER.exception(
                 "%s receive loop terminated by exception %s", self.name, t
             )
@@ -451,7 +463,7 @@ class TuyaLocalDevice(object):
                 if self._api.parent:
                     self._api.parent.set_socketPersistent(False)
                 raise
-            except BaseException as t:
+            except Exception as t:
                 _LOGGER.exception(
                     "%s receive loop error %s:%s",
                     self.name,
@@ -709,7 +721,7 @@ class TuyaLocalDevice(object):
                     self._api_protocol_working = True
                     self._api_working_protocol_failures = 0
                     return retval
-            except BaseException as e:
+            except Exception as e:
                 _LOGGER.debug(
                     "Retrying after exception %s %s (%d/%d)",
                     type(e).__name__,
