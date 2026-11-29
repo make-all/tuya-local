@@ -5,6 +5,7 @@ name: Electric fireplace
 #     model: "1500"
 entities:
   - entity: climate
+    translation_key: fireplace
     dps:
       - id: 1
         name: hvac_mode
@@ -38,11 +39,11 @@ entities:
               - dps_val: f
                 value_redirect: temp_current_f
       - id: 5
-        name: fan_mode
+        name: preset_mode
         type: string
         mapping:
           - dps_val: "OFF"
-            value: "off"
+            value: "flame_only"
           - dps_val: LOW
             value: low
           - dps_val: HIGH

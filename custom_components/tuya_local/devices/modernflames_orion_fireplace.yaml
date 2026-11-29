@@ -12,7 +12,7 @@ entities:
         name: switch
 
   - entity: climate
-    icon: "mdi:campfire"
+    translation_key: fireplace
     dps:
       - id: 113
         name: hvac_mode
@@ -20,6 +20,7 @@ entities:
         mapping:
           - dps_val: HIGH_HEAT
             value: heat
+            hidden: true
           - dps_val: LOW_HEAT
             value: heat
           - dps_val: FAN
@@ -31,13 +32,13 @@ entities:
         type: string
         mapping:
           - dps_val: "OFF"
-            value: None
+            value: flame_only
           - dps_val: "FAN"
-            value: Fan only
+            value: fan_only
           - dps_val: "LOW_HEAT"
-            value: Low heat
+            value: low
           - dps_val: "HIGH_HEAT"
-            value: High heat
+            value: high
       - id: 2
         name: temperature
         type: integer
@@ -58,8 +59,7 @@ entities:
         mapping:
           - dps_val: f
             value: F
-          - dps_val: c
-            value: C
+          - value: C
       - id: 10
         name: temp_set_f
         type: integer
