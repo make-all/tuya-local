@@ -6,14 +6,23 @@ products:
 entities:
   - entity: switch
     icon: "mdi:fireplace"
+    deprecated: climate_fireplace.hvac_mode  # 2026-11-29
     dps:
       - id: 1
         type: boolean
         name: switch
 
   - entity: climate
-    translation_key: heater
+    translation_key: fireplace
     dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
       - id: 2
         name: temperature
         optional: true
@@ -38,25 +47,11 @@ entities:
               - dps_val: f
                 value_redirect: temp_current_f
       - id: 5
-        type: string
-        name: hvac_mode
-        mapping:
-          - dps_val: "0"
-            value: "off"
-          - dps_val: "1"
-            value: heat
-            hidden: true
-          - dps_val: "2"
-            value: heat
-            hidden: true
-          - dps_val: "3"
-            value: heat
-      - id: 5
         name: preset_mode
         type: string
         mapping:
           - dps_val: "0"
-            value: none
+            value: flame_only
           - dps_val: "1"
             value: low
           - dps_val: "2"

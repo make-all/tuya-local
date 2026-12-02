@@ -5,7 +5,7 @@ products:
     model: BTX
 entities:
   - entity: climate
-    icon: "mdi:fireplace"
+    translation_key: fireplace
     dps:
       - id: 1
         name: hvac_mode
@@ -49,11 +49,11 @@ entities:
           - dps_val: "f"
             value: F
       - id: 107
-        name: fan_mode
+        name: preset_mode
         type: string
         mapping:
           - dps_val: "0"
-            value: "off"
+            value: "flame_only"
           - dps_val: "1"
             value: high
           - dps_val: "2"

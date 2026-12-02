@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build >=0.11.6,<0.12"]
+requires = ["uv_build >=0.11.25,<0.14"]
 build-backend = "uv_build"
 
 [project]
@@ -8,8 +8,8 @@ description = "A Home Assistant integration for local control of Tuya devices."
 version = "0.0.0"
 requires-python = ">=3.14.2"
 dependencies = [
-  "tinytuya~=1.20.0",
-  "tuya-device-sharing-sdk~=0.2.4"
+  "tinytuya~=1.21.2",
+  "tuya-device-sharing-sdk~=0.2.15"
 ]
 readme = "README.md"
 license = "MIT"
@@ -22,6 +22,7 @@ all_matches = "util.config_match:main"
 match_against = "util.match_against:main"
 translation_candidates = "util.translation_candidates:main"
 untranslated_entities = "util.untranslated_entities:main"
+untranslated_select = "util.untranslated_select:main"
 catalog = "util.catalog:main"
 entities = "util.entities:main"
 
@@ -31,7 +32,7 @@ dev = [
   "infrared-protocols>=5.6",
   "levenshtein",
   "PyTurboJPEG~=1.8.0",
-  "pytest-homeassistant-custom-component==0.13.345",
+  "pytest-homeassistant==2026.11.3",
   "pytest",
   "pytest-asyncio",
   "pytest-cov",
@@ -42,6 +43,11 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let HA install its httpx alias before respx is imported
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py314"

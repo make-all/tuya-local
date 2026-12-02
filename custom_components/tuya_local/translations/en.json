@@ -156,6 +156,7 @@
                             "chamber_low_temperature": "Chamber low temperature",
                             "chamber_overheat": "Chamber overheat",
                             "communication_error": "Communication error",
+                            "door_open": "Door open",
                             "drain_blocked": "Drain blocked",
                             "evaporation_tray_low_temperature": "Evaporation tray low temperature",
                             "evaporation_tray_overheat": "Evaporation tray overheat",
@@ -163,6 +164,8 @@
                             "firewall_sensor_fault": "Firewall sensor fault",
                             "gas_leak": "Gas leak",
                             "heating_fault": "Heating fault",
+                            "high_temperature": "High temperature",
+                            "low_temperature": "Low temperature",
                             "no_water": "No water",
                             "ok": "OK",
                             "overflow": "Overflow",
@@ -212,6 +215,13 @@
                 "state": {
                     "off": "OK",
                     "on": "Low"
+                }
+            },
+            "water_flow": {
+                "name": "Water flow",
+                "state": {
+                    "off": "Blocked",
+                    "on": "Flowing"
                 }
             }
         },
@@ -310,7 +320,9 @@
                             "fan_only": "Fan",
                             "heat": "Heat air",
                             "floor_cool": "Cool floor",
-                            "floor_heat": "Heat floor"
+                            "floor_heat": "Heat floor",
+                            "air_floor_cool": "Cool air & floor",
+                            "air_floor_heat": "Heat air & floor"
                         }
                     }
                 }
@@ -345,6 +357,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "Fireplace",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "Low",
+                            "medium": "Medium",
+                            "high": "High",
+                            "flame_only": "Flame only"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "Heater",
                 "state_attributes": {
@@ -357,7 +382,9 @@
                             "program_2": "Program 2",
                             "program_3": "Program 3",
                             "standby": "Standby",
-                            "fan_only": "Fan only"
+                            "fan_only": "Fan only",
+                            "program": "Program",
+                            "anti_frost": "Anti-frost"
                         }
                     }
                 }
@@ -409,6 +436,9 @@
         "event": {
             "alarm": {
                 "name": "Alarm"
+            },
+            "notification": {
+                "name": "Notification"
             }
         },
         "humidifier": {
@@ -437,6 +467,7 @@
                             "medium": "Medium",
                             "high": "High",
                             "strong": "Strong",
+                            "fresh": "Fresh",
                             "displayoff": "Display off"
                         }
                     }
@@ -504,7 +535,7 @@
                             "auto": "Auto",
                             "manual": "Manual",
                             "eco": "Eco",
-                            "anti-condensation": "Anti-condensation",
+                            "anti_condensation": "Anti-condensation",
                             "extractor": "Extractor",
                             "heat_recovery": "Heat recovery",
                             "timer": "Timer",
@@ -674,6 +705,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -688,7 +720,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "Off"
                 }
             },
             "light_mode": {
@@ -699,7 +739,20 @@
                     "state": "State",
                     "locator": "Locator",
                     "auto": "Auto",
-                    "flash": "Flash"
+                    "flash": "Flash",
+                    "breathe": "Breathe",
+                    "random": "Random",
+                    "color": "Color",
+                    "favorite": "Favorite",
+                    "multi_color": "Multi-color",
+                    "custom": "Custom",
+                    "mode_1": "Mode 1",
+                    "mode_2": "Mode 2",
+                    "mode_3": "Mode 3",
+                    "door": "Door",
+                    "24h": "24 hours",
+                    "30m": "30 minutes",
+                    "1m": "1 minute"
                 }
             },
             "mopping": {
@@ -788,6 +841,8 @@
                 "state": {
                     "cancel": "Cancel",
                     "continuous": "Continuous",
+                    "custom": "Custom",
+                    "immediate": "Immediate",
                     "5s": "5 seconds",
                     "10s": "10 seconds",
                     "15s": "15 seconds",
@@ -860,7 +915,16 @@
                     "4d": "4 days",
                     "5d": "5 days",
                     "6d": "6 days",
-                    "7d": "7 days"
+                    "7d": "7 days",
+                    "10d": "10 days",
+                    "30d": "30 days",
+                    "60d": "60 days",
+                    "80d": "80 days",
+                    "90d": "90 days",
+                    "100d": "100 days",
+                    "120d": "120 days",
+                    "160d": "160 days",
+                    "365d": "365 days"
                 }
             },
             "temperature_unit": {
@@ -1150,6 +1214,12 @@
             "ambient_temperature": {
                 "name": "Ambient temperature"
             },
+            "inlet_temperature": {
+                "name": "Inlet temperature"
+            },
+            "outlet_temperature": {
+                "name": "Outlet temperature"
+            },
             "cleanliness": {
                 "name": "Cleanliness",
                 "state": {
@@ -1167,6 +1237,17 @@
                     "poor": "Poor",
                     "severe": "Severe",
                     "danger": "Danger"
+                }
+            },
+            "sd_status": {
+                "name": "SD card status",
+                "state": {
+                    "fault": "Fault",
+                    "formatting": "Formatting",
+                    "full": "Full",
+                    "missing": "Missing",
+                    "normal": "Normal",
+                    "unformatted": "Unformatted"
                 }
             },
             "status": {
@@ -1228,6 +1309,7 @@
                     "occupied": "Occupied",
                     "normal": "Normal",
                     "low": "Low",
+                    "medium": "Medium",
                     "high": "High",
                     "unwashed": "Unwashed",
                     "pre_washing": "Pre-washing",
@@ -1247,8 +1329,6 @@
                     "full": "Full",
                     "empty": "Empty",
                     "missing": "Missing",
-                    "formatting": "Formatting",
-                    "unformatted": "Unformatted",
                     "failed": "Failed",
                     "replying": "Replying",
                     "playback": "Playback",
@@ -1369,6 +1449,9 @@
                     "off": "Open",
                     "on": "Closed"
                 }
+            },
+            "camera_record": {
+                "name": "Camera record"
             },
             "do_not_disturb": {
                 "name": "Do not disturb"

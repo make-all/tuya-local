@@ -156,6 +156,7 @@
                             "chamber_low_temperature": "Temperatura bassa della camera",
                             "chamber_overheat": "Surriscaldamento della camera",
                             "communication_error": "Errore di comunicazione",
+                            "door_open": "Porta aperta",
                             "drain_blocked": "Scarico bloccato",
                             "evaporation_tray_low_temperature": "Temperatura bassa del vassoio di evaporazione",
                             "evaporation_tray_overheat": "Surriscaldamento del vassoio di evaporazione",
@@ -163,6 +164,8 @@
                             "firewall_sensor_fault": "Malfunzionamento del sensore del firewall",
                             "gas_leak": "Perdita di gas",
                             "heating_fault": "Malfunzionamento del riscaldamento",
+                            "high_temperature": "Alta temperatura",
+                            "low_temperature": "Bassa temperatura",
                             "no_water": "Nessuna acqua",
                             "ok": "OK",
                             "overflow": "Tracimazione",
@@ -212,6 +215,13 @@
                 "state": {
                     "off": "OK",
                     "on": "Sale vuoto"
+                }
+            },
+            "water_flow": {
+                "name": "Flusso d'acqua",
+                "state": {
+                    "off": "Bloccato",
+                    "on": "Flusso"
                 }
             }
         },
@@ -310,7 +320,9 @@
                             "fan_only": "Solo ventola",
                             "heat": "Aria riscaldata",
                             "floor_cool": "Pavimento fresco",
-                            "floor_heat": "Pavimento riscaldato"
+                            "floor_heat": "Pavimento riscaldato",
+                            "air_floor_cool": "Aria e pavimento freschi",
+                            "air_floor_heat": "Aria e pavimento riscaldati"
                         }
                     }
                 }
@@ -345,6 +357,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "Caminetto",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "Basso",
+                            "medium": "Medio",
+                            "high": "Alto",
+                            "flame_only": "Solo fiamma"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "Stufa",
                 "state_attributes": {
@@ -357,7 +382,9 @@
                             "program_2": "Programma 2",
                             "program_3": "Programma 3",
                             "standby": "Standby",
-                            "fan_only": "Solo ventola"
+                            "fan_only": "Solo ventola",
+                            "program": "Programma",
+                            "anti_frost": "Antigelo"
                         }
                     }
                 }
@@ -409,6 +436,9 @@
         "event": {
             "alarm": {
                 "name": "Allarme"
+            },
+            "notification": {
+                "name": "Notifica"
             }
         },
         "humidifier": {
@@ -437,6 +467,7 @@
                             "medium": "Medio",
                             "high": "Alto",
                             "strong": "Forte",
+                            "fresh": "Fresco",
                             "displayoff": "Display spento"
                         }
                     }
@@ -504,7 +535,7 @@
                             "auto": "Auto",
                             "manual": "Manuale",
                             "eco": "Eco",
-                            "anti-condensation": "Anticondensa",
+                            "anti_condensation": "Anticondensa",
                             "extractor": "Estrattore",
                             "heat_recovery": "Recupero di calore",
                             "timer": "Timer",
@@ -674,6 +705,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -688,7 +720,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "Spento"
                 }
             },
             "light_mode": {
@@ -699,7 +739,20 @@
                     "state": "Stato",
                     "locator": "Localizzatore",
                     "auto": "Auto",
-                    "flash": "Flash"
+                    "flash": "Flash",
+                    "breathe": "Respira",
+                    "random": "Casuale",
+                    "color": "Colore",
+                    "favorite": "Preferito",
+                    "multi_color": "Multicolore",
+                    "custom": "Personalizzato",
+                    "mode_1": "Modalità 1",
+                    "mode_2": "Modalità 2",
+                    "mode_3": "Modalità 3",
+                    "door": "Porta",
+                    "24h": "24 ore",
+                    "30m": "30 minuti",
+                    "1m": "1 minuto"
                 }
             },
             "mopping": {
@@ -788,6 +841,8 @@
                 "state": {
                     "cancel": "Annulla",
                     "continuous": "Continuo",
+                    "custom": "Personalizzato",
+                    "immediate": "Immediato",
                     "5s": "5 secondi",
                     "10s": "10 secondi",
                     "15s": "15 secondi",
@@ -860,7 +915,16 @@
                     "4d": "4 giorni",
                     "5d": "5 giorni",
                     "6d": "6 giorni",
-                    "7d": "7 giorni"
+                    "7d": "7 giorni",
+                    "10d": "10 giorni",
+                    "30d": "30 giorni",
+                    "60d": "60 giorni",
+                    "80d": "80 giorni",
+                    "90d": "90 giorni",
+                    "100d": "100 giorni",
+                    "120d": "120 giorni",
+                    "160d": "160 giorni",
+                    "365d": "365 giorni"
                 }
             },
             "temperature_unit": {
@@ -1150,6 +1214,12 @@
             "ambient_temperature": {
                 "name": "Temperatura ambiente"
             },
+            "inlet_temperature": {
+                "name": "Temperatura di ingresso"
+            },
+            "outlet_temperature": {
+                "name": "Temperatura di uscita"
+            },
             "cleanliness": {
                 "name": "Pulizia",
                 "state": {
@@ -1167,6 +1237,17 @@
                     "poor": "Scarsa",
                     "severe": "Pessima",
                     "danger": "Pericolosa"
+                }
+            },
+            "sd_status": {
+                "name": "Stato SD",
+                "state": {
+                    "fault": "Guasto",
+                    "formatting": "Formattazione",
+                    "full": "Pieno",
+                    "missing": "Mancante",
+                    "normal": "Normale",
+                    "unformatted": "Non formattato"
                 }
             },
             "status": {
@@ -1228,6 +1309,7 @@
                     "occupied": "Occupato",
                     "normal": "Normale",
                     "low": "Basso",
+                    "medium": "Medio",
                     "high": "Alto",
                     "unwashed": "Non lavato",
                     "pre_washing": "Pre-lavaggio",
@@ -1247,8 +1329,6 @@
                     "full": "Pieno",
                     "empty": "Vuoto",
                     "missing": "Mancante",
-                    "formatting": "Formattazione",
-                    "unformatted": "Non formattato",
                     "failed": "Fallito",
                     "replying": "Risposta",
                     "playback": "Riproduzione",
@@ -1369,6 +1449,9 @@
                     "off": "Aperto",
                     "on": "Chiuso"
                 }
+            },
+            "camera_record": {
+                "name": "Registrazione fotocamera"
             },
             "do_not_disturb": {
                 "name": "Non disturbare"

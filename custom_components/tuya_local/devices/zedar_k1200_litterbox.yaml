@@ -201,3 +201,34 @@ entities:
         type: integer
         name: sensor
         unit: d
+  - entity: event
+    name: Work record
+    dps:
+      - id: 104
+        type: base64
+        mask: "000000000000FF0000"
+        name: event
+        optional: true
+        mapping:
+          - dps_val: 0
+            value: state_change
+          - dps_val: 1
+            value: exited
+          - dps_val: 2
+            value: duration
+          - dps_val: 3
+            value: weight
+          - dps_val: 5
+            value: cleaned
+          - dps_val: null
+            value: null
+          - value: unknown
+      - id: 104
+        type: base64
+        mask: "00000000000000FFFF"
+        name: payload
+        optional: true
+      - id: 104
+        type: base64
+        mask: "FFFFFFFFFFFF000000"
+        name: timestamp_ymdhms
