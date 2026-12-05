@@ -11,10 +11,10 @@ import tinytuya
 from homeassistant.const import (
     CONF_HOST,
     CONF_NAME,
-    EVENT_HOMEASSISTANT_STARTED,
     EVENT_HOMEASSISTANT_STOP,
 )
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.start import async_at_started
 
 from .const import (
     API_PROTOCOL_VERSIONS,
@@ -209,15 +209,8 @@ class TuyaLocalDevice(object):
     def start(self):
         if self._hass.is_stopping:
             return
-        elif self._hass.is_running:
-            if self._startup_listener:
-                self._startup_listener()
-                self._startup_listener = None
-            self.actually_start()
         else:
-            self._startup_listener = self._hass.bus.async_listen_once(
-                EVENT_HOMEASSISTANT_STARTED, self.actually_start
-            )
+            self._startup_listener = async_at_started(self._hass, self.actually_start)
 
     async def async_stop(self, event=None):
         _LOGGER.debug("Stopping monitor loop for %s", self.name)
@@ -234,6 +227,9 @@ class TuyaLocalDevice(object):
             await self._refresh_task
         _LOGGER.debug("Monitor loop for %s stopped", self.name)
         self._refresh_task = None
+        if self._startup_listener:
+            self._startup_listener()
+            self._startup_listener = None
 
     def register_entity(self, entity):
         # If this is the first child entity to register, and HA is still
