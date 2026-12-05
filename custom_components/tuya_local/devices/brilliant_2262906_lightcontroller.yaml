@@ -1,0 +1,175 @@
+name: RGB+W light controller
+products:
+  - id: hfeoflonjnm0kqir
+    manufacturer: Brilliant
+    model: 60W RGBW Combi Controller
+    model_id: 22629/06
+entities:
+  - entity: switch
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+  - entity: light
+    name: White
+    dps:
+      - id: 20
+        type: boolean
+        name: main_power
+        hidden: true
+      # DP51 retains channel selections when master power is off.
+      # Request it explicitly because normal status polls omit it.
+      - id: 51
+        type: base64
+        name: switch
+        optional: true
+        force: true
+        mask: "000100000000000000000000"
+        mapping:
+          - dps_val: 0
+            value: false
+          - dps_val: 1
+            value: true
+            constraint: main_power
+            conditions:
+              - dps_val: false
+                value: false
+                hidden: true
+              - dps_val: true
+                value: true
+          - dps_val: null
+            value_redirect: main_power
+      - id: 51
+        type: base64
+        name: brightness
+        optional: true
+        mask: "0000000000000000FFFF0000"
+        range:
+          min: 10
+          max: 1000
+        mapping:
+          - dps_val: null
+            value_redirect: std_brightness
+      - id: 22
+        type: integer
+        optional: true
+        name: std_brightness
+        range:
+          min: 10
+          max: 1000
+      - id: 51
+        type: base64
+        name: color_temp
+        optional: true
+        mask: "00000000000000000000FFFF"
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+  - entity: light
+    translation_key: color_light
+    dps:
+      - id: 20
+        type: boolean
+        name: main_power
+        hidden: true
+      # Preserve the scene exit control previously on the master light.
+      - id: 21
+        type: string
+        name: effect
+        mapping:
+          - dps_val: white
+            value: "off"
+          - dps_val: colour
+            value: "off"
+            hidden: true
+          - dps_val: scene
+            value: Scene
+          - dps_val: music
+            value: Music
+            # Music mode requires the phone microphone in Smart Life.
+            hidden: true
+      - id: 51
+        type: base64
+        name: switch
+        optional: true
+        mask: "000200000000000000000000"
+        mapping:
+          - dps_val: 0
+            value: false
+          - dps_val: 1
+            value: true
+            constraint: main_power
+            conditions:
+              - dps_val: false
+                value: false
+              - dps_val: true
+                value: true
+      # Preserve the channel flags and white settings when changing colour.
+      - id: 51
+        type: base64
+        name: rgbhsv
+        optional: true
+        format:
+          - name: switches
+            bytes: 2
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 10
+              max: 1000
+          - name: white_brightness
+            bytes: 2
+          - name: color_temperature
+            bytes: 2
+      - id: 51
+        type: base64
+        name: available
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86400
+  - entity: select
+    translation_key: initial_state
+    category: config
+    dps:
+      - id: 34
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: true
+            value: "off"
+          - dps_val: false
+            value: "on"
+  - entity: text
+    translation_key: scene
+    dps:
+      # Writing a scene payload switches DP21 to scene mode automatically.
+      - id: 36
+        type: base64
+        optional: true
+        name: value
