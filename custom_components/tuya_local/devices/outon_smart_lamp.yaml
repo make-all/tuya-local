@@ -2,7 +2,7 @@ name: Lamp
 products:
   - id: xaq7njftocha1f6z
     manufacturer: Outron
-    model: CTBRGB
+    model: S1 / CTBRGB
 entities:
   - entity: light
     name: Uplighter
@@ -43,22 +43,44 @@ entities:
           - target_range:
               min: 2700
               max: 6500
+  - entity: text
+    name: Music
+    category: config
+    icon: "mdi:music"
+    hidden: true
+    dps:
       - id: 27
-        name: music_data
         type: hex
         optional: true
-      - id: 51
-        name: dreamlight_scene
-        type: string
+        name: value
+  - entity: text
+    name: Control
+    category: config
+    icon: "mdi:tune"
+    hidden: true
+    dps:
+      - id: 28
+        type: hex
         optional: true
+        name: value
+  - entity: switch
+    translation_key: do_not_disturb
+    category: config
+    dps:
+      - id: 34
+        type: boolean
+        optional: true
+        name: switch
+  - entity: text
+    name: Segment dimming
+    category: config
+    icon: "mdi:led-strip"
+    hidden: true
+    dps:
       - id: 52
-        name: dreamlight_music_data
-        type: string
+        type: base64
         optional: true
-      - id: 61
-        name: paint_colour_data
-        type: string
-        optional: true
+        name: value
   - entity: switch
     name: Master
     dps:
@@ -103,10 +125,26 @@ entities:
             range:
               min: 0
               max: 1000
+  - entity: text
+    name: Ambient music
+    category: config
+    icon: "mdi:music"
+    hidden: true
+    dps:
       - id: 57
-        name: dreamlight_music_data
-        type: hex
+        type: base64
         optional: true
+        name: value
+  - entity: text
+    name: Paint colors
+    category: config
+    icon: "mdi:palette"
+    hidden: true
+    dps:
+      - id: 61
+        type: base64
+        optional: true
+        name: value
   - entity: time
     translation_key: timer
     category: config
@@ -120,11 +158,20 @@ entities:
           max: 86399
   - entity: text
     translation_key: scene
-    icon: "mdi:palette"
+    name: Ambient scene
     category: config
     hidden: true
     dps:
       - id: 56
+        type: hex
+        optional: true
+        name: value
+  - entity: text
+    translation_key: scene
+    category: config
+    hidden: true
+    dps:
+      - id: 25
         type: hex
         optional: true
         name: value
