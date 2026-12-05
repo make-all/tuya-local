@@ -1,0 +1,357 @@
+name: Cat litter box
+products:
+  - id: aglxxixcydtcfrxb
+    manufacturer: iHunt
+    model: V7
+entities:
+  - entity: button
+    translation_key: filter_reset
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: button
+  - entity: sensor
+    translation_key: filter_life
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: d
+  - entity: switch
+    translation_key: flip_image
+    category: config
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: night_vision
+    category: config
+    dps:
+      - id: 108
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: "off"
+          - dps_val: "1"
+            value: "on"
+          - dps_val: "2"
+            value: auto
+  - entity: event
+    class: motion
+    dps:
+      - id: 115
+        type: base64
+        name: event
+        optional: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: detected
+      - id: 115
+        type: base64
+        optional: true
+        name: image
+  - entity: button
+    name: Pour sand
+    category: config
+    dps:
+      - id: 191
+        type: boolean
+        name: button
+  - entity: button
+    name: Smooth sand
+    category: config
+    dps:
+      - id: 192
+        type: boolean
+        name: button
+  - entity: event
+    name: Log
+    category: diagnostic
+    icon: "mdi:script-text"
+    dps:
+      - id: 193
+        type: base64
+        optional: true
+        name: event
+        mapping:
+          - dps_val: null
+            value: null
+          - value: record
+      - id: 193
+        type: base64
+        optional: true
+        mask: "FFFFFFFFFFFF000000"
+        name: timestamp_yymmddhhmmss
+      - id: 193
+        type: base64
+        optional: true
+        mask: "000000000000FF0000"
+        name: type
+        mapping:
+          - dps_val: 1
+            value: toilet_duration
+      - id: 193
+        type: base64
+        optional: true
+        mask: "00000000000000FFFF"
+        name: payload
+  - entity: switch
+    name: Sleep schedule
+    category: config
+    dps:
+      - id: 194
+        type: base64
+        optional: true
+        mask: "0000000001"
+        name: switch
+  - entity: time
+    name: Sleep start
+    icon: "mdi:bed-clock"
+    category: config
+    dps:
+      - id: 194
+        type: base64
+        optional: true
+        name: hour
+        mask: "FF00000000"
+      - id: 194
+        type: base64
+        optional: true
+        name: minute
+        mask: "00FF000000"
+      - id: 194
+        type: base64
+        mask: "0000000001"
+        optional: true
+        name: available
+  - entity: time
+    name: Sleep end
+    icon: "mdi:weather-sunset-up"
+    category: config
+    dps:
+      - id: 194
+        type: base64
+        optional: true
+        name: hour
+        mask: "0000FF0000"
+      - id: 194
+        type: base64
+        optional: true
+        name: minute
+        mask: "000000FF00"
+      - id: 194
+        type: base64
+        mask: "0000000001"
+        optional: true
+        name: available
+  - entity: switch
+    name: UV schedule
+    icon: "mdi:wall-sconce-flat"
+    category: config
+    dps:
+      - id: 195
+        type: base64
+        optional: true
+        mask: "0000000001"
+        name: switch
+  - entity: time
+    name: UV start
+    icon: "mdi:wall-sconce-flat"
+    category: config
+    dps:
+      - id: 195
+        type: base64
+        optional: true
+        mask: "FF00000000"
+        name: hour
+      - id: 195
+        type: base64
+        optional: true
+        mask: "00FF000000"
+        name: minute
+      - id: 195
+        type: base64
+        optional: true
+        mask: "0000000001"
+        name: available
+  - entity: number
+    name: UV duration
+    category: config
+    class: duration
+    icon: "mdi:wall-sconce-flat"
+    dps:
+      - id: 195
+        type: base64
+        optional: true
+        mask: "0000FFFF00"
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 1440
+      - id: 195
+        type: base64
+        optional: true
+        mask: "0000000001"
+        name: available
+  - entity: text
+    name: Cleaning schedule
+    category: config
+    translation_key: schedule
+    hidden: true
+    dps:
+      # Format (hhmm0n)* where n=0 for off, 1 for on, arbitrary length schedule
+      - id: 196
+        type: base64
+        optional: true
+        name: value
+  - entity: switch
+    dps:
+      - id: 201
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: auto_clean
+    category: config
+    dps:
+      - id: 204
+        type: boolean
+        name: switch
+  - entity: number
+    name: Clean delay
+    category: config
+    class: duration
+    dps:
+      - id: 205
+        type: integer
+        name: value
+        unit: s
+        range:
+          min: 1
+          max: 600
+  - entity: sensor
+    class: weight
+    dps:
+      - id: 206
+        type: integer
+        name: sensor
+        unit: g
+        class: measurement
+  - entity: sensor
+    name: Daily times used
+    icon: "mdi:emoticon-poop"
+    dps:
+      - id: 207
+        type: integer
+        name: sensor
+        unit: times
+  - entity: sensor
+    name: Daily time used
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 208
+        type: integer
+        name: sensor
+        unit: s
+  - entity: button
+    name: Manual clean
+    icon: "mdi:spray-bottle"
+    dps:
+      - id: 209
+        type: boolean
+        name: button
+  - entity: event
+    translation_key: notification
+    dps:
+      - id: 212
+        type: base64
+        name: event
+        optional: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: message
+      - id: 212
+        type: utf16b64
+        optional: true
+        name: message
+  - entity: switch
+    translation_key: uv_sterilization
+    category: config
+    dps:
+      - id: 214
+        type: boolean
+        name: switch
+  - entity: light
+    dps:
+      - id: 217
+        type: boolean
+        name: switch
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 223
+        type: bitfield
+        optional: true
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - dps_val: null
+            value: false
+          - value: true
+      - id: 223
+        type: bitfield
+        optional: true
+        name: fault_code
+      - id: 235
+        type: boolean
+        optional: true
+        name: mcu_offline
+      - id: 236
+        type: boolean
+        optional: true
+        name: communication_failure
+  - entity: button
+    translation_key: factory_reset
+    category: config
+    hidden: true
+    dps:
+      - id: 224
+        type: boolean
+        optional: true
+        name: button
+  - entity: sensor
+    translation_key: status
+    class: enum
+    dps:
+      - id: 225
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: standby
+            value: standby
+          - dps_val: clean
+            value: cleaning
+          - dps_val: sleep
+            value: sleep
+          - dps_val: uv
+            value: sterilizing
+          - dps_val: smooth
+            value: smoothing
+          - dps_val: cat_in
+            value: occupied
+          - dps_val: cat_near
+            value: waiting
+          - dps_val: clear_sand
+            value: emptying
+          - dps_val: cat_out
+            value: done
