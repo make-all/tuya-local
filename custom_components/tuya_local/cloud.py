@@ -1,6 +1,17 @@
 import logging
 from typing import Any
 
+from homeassistant.components.tuya.const import (
+    CONF_ENDPOINT,
+    CONF_TERMINAL_ID,
+    TUYA_CLIENT_ID,
+    TUYA_RESPONSE_CODE,
+    TUYA_RESPONSE_MSG,
+    TUYA_RESPONSE_QR_CODE,
+    TUYA_RESPONSE_RESULT,
+    TUYA_RESPONSE_SUCCESS,
+    TUYA_SCHEMA,
+)
 from homeassistant.core import HomeAssistant
 from tuya_sharing import (
     CustomerDevice,
@@ -12,17 +23,8 @@ from tuya_sharing import (
 
 from .const import (
     CONF_DEVICE_CID,
-    CONF_ENDPOINT,
     CONF_LOCAL_KEY,
-    CONF_TERMINAL_ID,
     DOMAIN,
-    TUYA_CLIENT_ID,
-    TUYA_RESPONSE_CODE,
-    TUYA_RESPONSE_MSG,
-    TUYA_RESPONSE_QR_CODE,
-    TUYA_RESPONSE_RESULT,
-    TUYA_RESPONSE_SUCCESS,
-    TUYA_SCHEMA,
 )
 
 _LOGGER = logging.getLogger(__name__)
