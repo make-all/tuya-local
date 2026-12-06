@@ -881,6 +881,7 @@ the best option.
 - Mirabella Genio smartplug with USB
 - Moes 3-gang switch
 - Moes 4-gang (quad) switch
+- Moes BAT-80A automatic transfer switch for grid-inverter-battery systems
 - Moes motion sensor smart switch
 - Moes PIR wall switch
 - Moes Star Feather Scene Switches (3 and 4 gang tested)
