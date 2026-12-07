@@ -280,6 +280,7 @@
 ### Thermostats
 
 - 4-TH quad temperature/humidity smart switch
+- Acmelec AE-T7-D thermostat
 - Alpine Saunas Helsinki sauna controller
 - Arlec PCTH01HA temperature/humidity smart switch
 - Atorch AT4PTW DIN rail thermostat
