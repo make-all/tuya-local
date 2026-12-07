@@ -28,7 +28,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
         severity=issues.IssueSeverity.WARNING,
         translation_key="deprecated_camera_platform",
         translation_placeholders={
-            "config_file": config_entry.data.get("CONF_NAME", "unknown")
+            "config_file": config_entry.data.get(CONF_NAME, "unknown")
         },
         config_entry_id=config_entry.entry_id,
         learn_more_url="https://github.com/make-all/tuya-local/releases/tag/2026.6.2",
