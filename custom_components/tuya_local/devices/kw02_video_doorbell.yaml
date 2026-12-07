@@ -137,25 +137,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: event_motion, event_door_image, switch_motion_detection
-    dps:
-      - id: 115
-        type: base64
-        optional: true
-        name: motion_detected
-      - id: 134
-        type: boolean
-        optional: true
-        name: motion_enable
-      - id: 154
-        type: base64
-        optional: true
-        name: snapshot
-        mapping:
-          - dps_val: null
-            value_redirect: motion_detected
   - entity: event
     class: doorbell
     dps:

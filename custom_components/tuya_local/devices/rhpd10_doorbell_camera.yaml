@@ -50,34 +50,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_record, event_door_image, event_motion,
-      switch_motion_detection
-    dps:
-      - id: 121
-        type: boolean
-        optional: true
-        name: record
-      - id: 154
-        type: base64
-        optional: true
-        sensitive: true
-        persist: false
-        name: snapshot
-        mapping:
-          - dps_val: null
-            value_redirect: movement_pic
-      - id: 115
-        type: base64
-        optional: true
-        sensitive: true
-        name: movement_pic
-      - id: 113
-        type: boolean
-        optional: true
-        name: motion_enable
   - entity: switch
     translation_key: flip_image
     category: config

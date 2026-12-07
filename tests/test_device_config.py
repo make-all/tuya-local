@@ -133,7 +133,6 @@ ENTITY_SCHEMA = vol.Schema(
                 "alarm_control_panel",
                 "binary_sensor",
                 "button",
-                "camera",
                 "climate",
                 "cover",
                 "datetime",
@@ -187,10 +186,6 @@ KNOWN_DPS = {
     },
     "binary_sensor": {"required": ["sensor"], "optional": []},
     "button": {"required": ["button"], "optional": []},
-    "camera": {
-        "required": [],
-        "optional": ["switch", "motion_enable", "snapshot", "record"],
-    },
     "climate": {
         "required": [],
         "optional": [

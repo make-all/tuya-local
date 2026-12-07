@@ -55,32 +55,6 @@ entities:
         type: string
         optional: true
         # enum: ["0", "1", "2", "3"] - probably a select, but meanings unknown
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_record, event_motion, event_door_image,
-      switch_motion_detection
-    dps:
-      - id: 154
-        name: snapshot
-        type: base64
-        optional: true
-        persist: false
-        sensitive: true
-        mapping:
-          - dps_val: null
-            value_redirect: movement_pic
-      - id: 115
-        name: movement_pic
-        type: base64
-        optional: true
-        sensitive: true
-      - id: 134
-        name: motion_enable
-        type: boolean
-      - id: 150
-        name: record
-        type: boolean
   - entity: light
     translation_key: indicator
     category: config

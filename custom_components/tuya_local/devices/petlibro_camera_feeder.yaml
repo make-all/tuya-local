@@ -110,28 +110,6 @@ entities:
       - id: 105
         type: boolean
         name: switch
-  - entity: camera
-    name: Camera
-    # 2026-06-08
-    deprecated: switch_camera_privacy, event_motion, switch_motion_detection
-    dps:
-      - id: 105
-        type: boolean
-        name: switch
-        mapping:
-          - dps_val: false
-            value: true
-          - dps_val: true
-            value: false
-      - id: 113
-        type: boolean
-        name: motion_enable
-        optional: true
-      - id: 115
-        type: base64
-        name: snapshot
-        optional: true
-        sensitive: true
   - entity: switch
     name: Motion notification
     icon: "mdi:motion-sensor"

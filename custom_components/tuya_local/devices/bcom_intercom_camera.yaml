@@ -45,31 +45,6 @@ entities:
         type: base64
         optional: true
         name: snapshot
-
-  - entity: camera
-    # 2026-06-08
-    deprecated: switch_camera_record, event_motion, event_door_image
-    dps:
-      - id: 150
-        name: record
-        type: boolean
-        optional: true
-      - id: 154
-        name: snapshot
-        type: base64
-        persist: false
-        optional: true
-        sensitive: true
-        mapping:
-          - dps_val: ""
-            value_redirect: motion_detected
-          - dps_val: null
-            value_redirect: motion_detected
-      - id: 115
-        name: motion_detected
-        type: base64
-        optional: true
-        sensitive: true
   - entity: lock
     name: Door lock
     dps:

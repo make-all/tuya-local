@@ -32,18 +32,6 @@ entities:
         type: base64
         optional: true
         name: snapshot
-  - entity: camera
-    deprecated: switch_motion_detection and event_motion  # 2026-06-08
-    dps:
-      - id: 134
-        type: boolean
-        name: motion_enable
-      - id: 115
-        type: base64
-        optional: true
-        persist: false
-        sensitive: true
-        name: snapshot
   - entity: light
     translation_key: indicator
     category: config

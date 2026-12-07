@@ -6,7 +6,10 @@ import logging
 
 from homeassistant.components.camera import Camera as CameraEntity
 from homeassistant.components.camera import CameraEntityFeature
+from homeassistant.const import CONF_NAME
+from homeassistant.helpers import issue_registry as issues
 
+from .const import DOMAIN
 from .device import TuyaLocalDevice
 from .entity import TuyaLocalEntity
 from .helpers.config import async_tuya_setup_platform
@@ -17,6 +20,19 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass, config_entry, async_add_entities):
     config = {**config_entry.data, **config_entry.options}
+    await issues.async_create_issue(
+        hass,
+        DOMAIN,
+        "deprecated_camera_platform",
+        is_fixable=False,
+        severity=issues.IssueSeverity.WARNING,
+        translation_key="deprecated_camera_platform",
+        translation_placeholders={
+            "config_file": config_entry.data.get("CONF_NAME", "unknown")
+        },
+        config_entry_id=config_entry.entry_id,
+        learn_more_url="https://github.com/make-all/tuya-local/releases/tag/2026.6.2",
+    )
     await async_tuya_setup_platform(
         hass,
         async_add_entities,

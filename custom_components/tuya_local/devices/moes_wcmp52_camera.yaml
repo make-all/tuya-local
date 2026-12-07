@@ -4,25 +4,6 @@ products:
     manufacturer: Moes
     model: ZC-ZK WCM-P52 V2
 entities:
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_privacy, switch_camera_record, switch_motion_detection
-    dps:
-      - id: 105
-        type: boolean
-        name: switch
-        mapping:
-          - dps_val: false
-            value: true
-          - dps_val: true
-            value: false
-      - id: 134
-        type: boolean
-        name: motion_enable
-      - id: 150
-        type: boolean
-        name: record
   - entity: switch
     name: Camera privacy
     icon: "mdi:incognito"

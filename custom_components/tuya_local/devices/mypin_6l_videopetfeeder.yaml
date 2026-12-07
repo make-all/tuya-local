@@ -19,25 +19,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    deprecated: switch_camera_record, switch_motion_detection  # 2026-06-08
-    dps:
-      - id: 113
-        type: boolean
-        optional: true
-        name: motion_enable
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
-      - id: 150
-        type: boolean
-        optional: true
-        name: record
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
   - entity: light
     translation_key: indicator
     category: config
