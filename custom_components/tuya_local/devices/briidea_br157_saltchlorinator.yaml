@@ -1,0 +1,176 @@
+name: Salt chlorinator
+products:
+  - id: 6naoco5y58rhmbsu
+    manufacturer: Briidea
+    model: BR-157
+entities:
+  - entity: switch
+    name: Salinity detection
+    category: config
+    dps:
+      - id: 1
+        type: boolean
+        optional: true
+        name: switch
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 7
+        type: integer
+        optional: true
+        name: sensor
+        class: measurement
+        mapping:
+          - constraint: unit
+            conditions:
+              - dps_val: f
+                value_redirect: fahrenheit
+      - id: 6
+        type: integer
+        optional: true
+        name: fahrenheit
+        hidden: true
+      - id: 24
+        type: string
+        optional: true
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        optional: true
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - dps_val: null
+            value: false
+          - value: true
+      - id: 19
+        type: bitfield
+        optional: true
+        name: fault_code
+  - entity: sensor
+    name: Salinity
+    class: enum
+    dps:
+      - id: 21
+        type: integer
+        optional: true
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: Too low
+            icon: "mdi:emoticon-sick-outline"
+          - dps_val: 1
+            value: Low
+            icon: "mdi:emoticon-neutral-outline"
+          - dps_val: 2
+            value: Normal
+            icon: "mdi:emoticon-outline"
+          - dps_val: 3
+            value: High
+            icon: "mdi:emoticon-dead-outline"
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 24
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: sensor
+    name: Total runtime
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 27
+        type: integer
+        name: sensor
+        unit: h
+  - entity: button
+    name: Runtime reset
+    category: config
+    dps:
+      - id: 28
+        type: boolean
+        optional: true
+        name: button
+  - entity: number
+    name: Vacuum time
+    class: duration
+    category: config
+    dps:
+      - id: 101
+        type: integer
+        name: value
+        unit: h
+        range:
+          min: 0
+          max: 24
+  - entity: binary_sensor
+    class: running
+    category: diagnostic
+    dps:
+      - id: 102
+        type: boolean
+        name: sensor
+  - entity: number
+    name: Start time
+    category: config
+    icon: "mdi:clock"
+    dps:
+      - id: 103
+        type: integer
+        name: value
+        unit: h
+        range:
+          min: 0
+          max: 23
+  - entity: number
+    name: High salinity threshold
+    category: config
+    icon: "mdi:emoticon-dead-outline"
+    dps:
+      - id: 105
+        type: integer
+        name: value
+        unit: ppm
+        range:
+          min: 0
+          max: 4096
+  - entity: number
+    name: Normal salinity threshold
+    category: config
+    icon: "mdi:emoticon-outline"
+    dps:
+      - id: 106
+        type: integer
+        name: value
+        unit: ppm
+        range:
+          min: 0
+          max: 4096
+  - entity: number
+    name: Low salinity threshold
+    category: config
+    icon: "mdi:emoticon-neutral-outline"
+    dps:
+      - id: 107
+        type: integer
+        name: value
+        unit: ppm
+        range:
+          min: 0
+          max: 4096

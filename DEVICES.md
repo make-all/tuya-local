@@ -1392,6 +1392,7 @@ port and password.
 - Brennenstuhl WFD3050P PIR motion activated CCT spotlight
 - Bresser Smart 7-in-1 weather station
 - Bresser Smart Thermo-hygrometer
+- Briidea BR-157 salt chlorinator
 - BW salt pool chlorinator
 - BWT Energy Saver pool pump controller
 - CallToU Caregiver Pager call button
