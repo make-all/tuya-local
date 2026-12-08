@@ -1,0 +1,147 @@
+name: Security light
+products:
+  - id: hhlk7fgmxl5n7fhx
+    manufacturer: Enbrighten
+    model: "58185"
+entities:
+  - entity: light
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: select
+    translation_key: mode
+    category: config
+    dps:
+      - id: 51
+        type: string
+        name: option
+        mapping:
+          - dps_val: auto
+            value: auto
+          - dps_val: manual
+            value: manual
+  - entity: binary_sensor
+    class: motion
+    dps:
+      - id: 52
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: pir
+            value: true
+          - value: false
+  - entity: select
+    translation_key: motion_sensitivity
+    category: config
+    dps:
+      - id: 54
+        type: string
+        name: option
+        mapping:
+          - dps_val: low
+            value: low
+          - dps_val: middle
+            value: medium
+          - dps_val: high
+            value: high
+  - entity: number
+    name: Light off delay
+    category: config
+    class: duration
+    dps:
+      - id: 55
+        type: integer
+        name: value
+        unit: s
+        range:
+          min: 10
+          max: 3600
+  - entity: switch
+    name: Motion floodlight disable
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Notifications
+    icon: "mdi:message-alert"
+    category: config
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Test mode
+    category: config
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+  - entity: select
+    name: Cloud schedule
+    icon: "mdi:cloud"
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        mapping:
+          - dps_val: cloud_she_disble
+            value: Disabled
+          - dps_val: accent_on
+            value: Accent on
+          - dps_val: accent_off
+            value: Accent off
+          - dps_val: flood_on
+            value: Floodlight on
+          - dps_val: flood_off
+            value: Floodlight off
+          - dps_val: motion_on
+            value: Motion trigger on
+          - dps_val: motion_off
+            value: Motion trigger off
+          - dps_val: accent_disable
+            value: Accent disabled
+          - dps_val: flood_disable
+            value: Floodlight disabled
+  - entity: time
+    translation_key: timer
+    name: Light duration
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        optional: true
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: event
+    translation_key: notification
+    dps:
+      - id: 109
+        type: boolean
+        name: event
+        optional: true
+        mapping:
+          - dps_val: true
+            value: alert
+          - value: null
