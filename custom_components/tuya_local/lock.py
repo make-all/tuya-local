@@ -91,8 +91,6 @@ class TuyaLocalLock(TuyaLocalEntity, LockEntity):
         self._approve_unlock_dp = dps_map.pop("approve_unlock", None)
         self._code_unlock_dp = dps_map.pop("code_unlock", None)
         self._set_code_dp = dps_map.pop("set_unlock_code", None)
-        self._req_intercom_dp = dps_map.pop("request_intercom", None)
-        self._approve_intercom_dp = dps_map.pop("approve_intercom", None)
         self._jam_dp = dps_map.pop("jammed", None)
         self._init_end(dps_map)
         if self._open_dp and not self._open_dp.readonly:
@@ -213,10 +211,7 @@ class TuyaLocalLock(TuyaLocalEntity, LockEntity):
 
     async def async_unlock(self, **kwargs):
         """Unlock the lock."""
-        if self._lock_dp and not self._lock_dp.readonly:
-            _LOGGER.info("%s unlocking", self._config.config_id)
-            await self._lock_dp.async_set_value(self._device, False)
-        elif self._code_unlock_dp and self._set_code_dp:
+        if self._code_unlock_dp and self._set_code_dp:
             code = "%08d" % randbelow(100000000)
             setting = self.build_code_set_msg(code)
             msg = self.build_code_unlock_msg(
@@ -238,18 +233,14 @@ class TuyaLocalLock(TuyaLocalEntity, LockEntity):
             )
             _LOGGER.info("%s unlocking with code", self._config.config_id)
             await self._code_unlock_dp.async_set_value(self._device, msg)
+        elif self._lock_dp and not self._lock_dp.readonly:
+            _LOGGER.info("%s unlocking", self._config.config_id)
+            await self._lock_dp.async_set_value(self._device, False)
         elif self._approve_unlock_dp:
             if self._req_unlock_dp and not self._req_unlock_dp.get_value(self._device):
                 raise TimeoutError()
             _LOGGER.info("%s approving unlock", self._config.config_id)
             await self._approve_unlock_dp.async_set_value(self._device, True)
-        elif self._approve_intercom_dp:
-            if self._req_intercom_dp and not self._req_intercom_dp.get_value(
-                self._device
-            ):
-                raise TimeoutError()
-            _LOGGER.info("%s approving intercom unlock", self._config.config_id)
-            await self._approve_intercom_dp.async_set_value(self._device, True)
         else:
             raise NotImplementedError()
 

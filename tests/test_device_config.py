@@ -246,7 +246,6 @@ KNOWN_DPS = {
             "lock_state",
             "code_unlock",
             {"and": ["request_unlock", "approve_unlock"]},
-            {"and": ["request_intercom", "approve_intercom"]},
             "unlock_fingerprint",
             "unlock_password",
             "unlock_temp_pwd",
