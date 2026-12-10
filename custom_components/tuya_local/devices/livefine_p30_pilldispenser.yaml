@@ -1,0 +1,316 @@
+name: Pill dispenser
+products:
+  - id: lofswf15t4vfbtde
+    manufacturer: LiveFine
+    model: P30
+entities:
+  - entity: text
+    name: Alarm settings 1
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 101
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 2
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 102
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 3
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 103
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 4
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 104
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 5
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 105
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 6
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 106
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 7
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 107
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 8
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 108
+        type: base64
+        optional: true
+        name: value
+  - entity: text
+    name: Alarm settings 9
+    category: config
+    icon: "mdi:bell-cog"
+    hidden: true
+    dps:
+      - id: 109
+        type: base64
+        optional: true
+        name: value
+  - entity: switch
+    name: Taken notifications
+    category: config
+    icon: "mdi:message-text-clock"
+    dps:
+      - id: 110
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Missed notifications
+    category: config
+    icon: "mdi:message-alert"
+    dps:
+      - id: 111
+        type: boolean
+        name: switch
+  - entity: text
+    name: Set time
+    category: config
+    icon: "mdi:clock"
+    hidden: true
+    dps:
+      - id: 112
+        type: base64
+        optional: true
+        name: value
+  - entity: select
+    translation_key: time_format
+    category: config
+    dps:
+      - id: 113
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: false
+            value: 24_hour
+          - dps_val: true
+            value: 12_hour
+  - entity: switch
+    translation_key: network_time
+    category: config
+    dps:
+      - id: 114
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Medication reminders
+    category: config
+    dps:
+      - id: 115
+        type: boolean
+        name: switch
+  - entity: lock
+    name: Compartment lock
+    category: config
+    dps:
+      - id: 116
+        type: boolean
+        name: lock
+  - entity: number
+    name: Doses loaded
+    category: config
+    icon: "mdi:pill-multiple"
+    dps:
+      - id: 117
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 28
+  - entity: sensor
+    name: Remaining doses
+    dps:
+      - id: 118
+        type: integer
+        name: sensor
+  - entity: binary_sensor
+    class: battery
+    category: diagnostic
+    dps:
+      - id: 119
+        type: boolean
+        name: sensor
+  - entity: event
+    name: Alert
+    dps:
+      - id: 120
+        type: integer
+        name: event
+        optional: true
+        mapping:
+          - dps_val: 0
+            value: Reminder
+          - dps_val: 1
+            value: Taken
+          - dps_val: 2
+            value: Missed
+  - entity: binary_sensor
+    class: plug
+    category: diagnostic
+    dps:
+      - id: 121
+        type: boolean
+        name: sensor
+  - entity: siren
+    name: Alarm
+    category: config
+    dps:
+      - id: 122
+        type: string
+        name: volume_level
+        mapping:
+          - dps_val: "0"
+            value: 0.0
+          - dps_val: "1"
+            value: 0.3
+          - dps_val: "2"
+            value: 0.6
+          - dps_val: "3"
+            value: 1.0
+      - id: 123
+        type: integer
+        name: duration
+        range:
+          min: 5
+          max: 120
+      - id: 126
+        type: string
+        name: tone
+        mapping:
+          - dps_val: "1"
+            value: Mode A
+          - dps_val: "2"
+            value: Mode B
+          - dps_val: "3"
+            value: Mode C
+  - entity: number
+    name: Missed alert duration
+    category: config
+    icon: "mdi:pill-off"
+    dps:
+      - id: 124
+        type: integer
+        name: value
+        unit: s
+        range:
+          min: 4
+          max: 60
+  - entity: binary_sensor
+    name: Jammed
+    class: problem
+    dps:
+      - id: 125
+        type: boolean
+        name: sensor
+  - entity: switch
+    name: Mute alarm
+    dps:
+      - id: 127
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Reload reminder
+    category: config
+    dps:
+      - id: 128
+        type: boolean
+        name: switch
+  - entity: number
+    name: Reload frequency
+    category: config
+    class: duration
+    dps:
+      - id: 129
+        type: integer
+        name: value
+        unit: d
+        range:
+          min: 1
+          max: 10
+  - entity: binary_sensor
+    name: Reload
+    class: problem
+    dps:
+      - id: 130
+        type: boolean
+        name: sensor
+  - entity: button
+    name: Clear alarm
+    category: config
+    dps:
+      - id: 131
+        type: boolean
+        optional: true
+        name: button
+  - entity: button
+    translation_key: factory_reset
+    category: config
+    hidden: true
+    dps:
+      - id: 132
+        type: boolean
+        optional: true
+        name: button
+  - entity: select
+    name: Date format
+    icon: "mdi:calendar"
+    category: config
+    dps:
+      - id: 133
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: ISO Y-M-D
+          - dps_val: "2"
+            value: US M/D/Y
+          - dps_val: "3"
+            value: European D/M/Y

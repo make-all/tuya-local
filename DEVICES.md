@@ -1436,6 +1436,7 @@ port and password.
 - Kogan KAWHTNOSLPA white noise sleep aid
 - Konlen SNT957W-TDE E3S temperature alarm
 - Konlen/Rockson WF96L water level controller
+- LiveFine P30 pill dispenser
 - Madimack InverChlor pool salt and mineral chlorinator
 - Madimack InverFlow Pro pool pump (also AquaForte Inverter VSP, Aquagem Inverpro)
 - Majestic 12/50 salt chlorinator
