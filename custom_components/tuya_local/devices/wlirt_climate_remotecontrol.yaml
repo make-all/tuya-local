@@ -1,0 +1,81 @@
+name: Remote control
+products:
+  - id: 21ikckanjh9n5tzt
+    model: WL-IRT
+entities:
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 2
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+  - entity: sensor
+    class: battery
+    dps:
+      - id: 4
+        type: integer
+        name: sensor
+        unit: "%"
+      - id: 3
+        type: string
+        name: level
+  - entity: binary_sensor
+    class: battery_charging
+    dps:
+      - id: 8
+        type: boolean
+        name: sensor
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    hidden: true
+    dps:
+      - id: 5
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: binary_sensor
+    class: plug
+    category: diagnostic
+    dps:
+      - id: 20
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: usb_power
+            value: true
+          - value: false
+  - entity: remote
+    dps:
+      - id: 201
+        name: send
+        type: string
+        optional: true
+      - id: 202
+        name: receive
+        type: string
+        optional: true
+        persist: false
+  - entity: infrared
+    dps:
+      - id: 201
+        type: string
+        optional: true
+        name: send
