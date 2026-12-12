@@ -118,11 +118,10 @@ entities:
         mapping:
           - dps_val: 0
             value: true
-            mapping:
-              - constraint: fault_code_2
-                conditions:
-                  - dps_val: 0
-                    value: false
+            constraint: fault_code_2
+            conditions:
+              - dps_val: 0
+                value: false
           - value: true
       - id: 6
         type: bitfield
