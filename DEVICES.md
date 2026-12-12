@@ -2,6 +2,7 @@
 
 ### Heaters
 
+- 4CE electric fireplace
 - Advanced Fires 1500 electric fireplace
 - Amantii Bespoke R1-2-AP1 and TRD Lumina fireplaces
 - Amberglo Media Wall fireplace
