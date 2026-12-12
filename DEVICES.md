@@ -747,7 +747,7 @@
 - MatSee Plus bidirectional two channel clamp meter (multiple variants)
 - Meterk single phase clamp meter
 - MTY2 energy monitoring circuit breaker
-- Ourtop ATMS100133 energy meter
+- Ourtop ATMS100133 and ATMS100115 energy meters
 - Owon PC341 3 in 16 out clamp energy meter
 - Parkside PG/PMW-300 solar inverter
 - PC311-TY 2 phase power clamp meter

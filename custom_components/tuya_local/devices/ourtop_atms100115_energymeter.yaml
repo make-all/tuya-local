@@ -1,0 +1,252 @@
+name: Energy meter
+products:
+  - id: eedoqrlzlhrgkqnu
+    manufacturer: Ourtop
+    model: ATMS100115
+entities:
+  - entity: sensor
+    class: energy
+    translation_key: energy_consumed
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: energy
+    translation_key: energy_produced
+    dps:
+      - id: 23
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 24
+        type: integer
+        name: sensor
+        unit: kWh
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: power
+    dps:
+      - id: 29
+        type: integer
+        name: sensor
+        unit: kW
+        class: measurement
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: reactive_power
+    dps:
+      - id: 30
+        type: integer
+        name: sensor
+        unit: kvar
+        class: measurement
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: power_factor
+    dps:
+      - id: 50
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: button
+    name: Refresh
+    category: config
+    dps:
+      - id: 35
+        type: string
+        name: button
+        mapping:
+          - dps_val: online
+            value: true
+  - entity: sensor
+    translation_key: energy_consumed_x
+    translation_placeholders:
+      x: "1"
+    class: energy
+    dps:
+      - id: 53
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 101
+        type: base64
+        optional: true
+        name: realtime_data
+  - entity: sensor
+    translation_key: energy_consumed_x
+    translation_placeholders:
+      x: "2"
+    class: energy
+    dps:
+      - id: 54
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 102
+        type: base64
+        optional: true
+        name: realtime_data
+  - entity: sensor
+    translation_key: energy_consumed_x
+    translation_placeholders:
+      x: "3"
+    class: energy
+    dps:
+      - id: 55
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 103
+        type: base64
+        optional: true
+        name: realtime_data
+  - entity: sensor
+    translation_key: energy_consumed_x
+    translation_placeholders:
+      x: "4"
+    class: energy
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 104
+        type: base64
+        optional: true
+        name: realtime_data
+  - entity: sensor
+    translation_key: energy_consumed_x
+    translation_placeholders:
+      x: "5"
+    class: energy
+    dps:
+      - id: 107
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: realtime_data
+  - entity: sensor
+    translation_key: energy_produced_x
+    translation_placeholders:
+      x: "1"
+    class: energy
+    dps:
+      - id: 108
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 113
+        type: integer
+        name: nett
+        mapping:
+          - scale: 100
+  - entity: sensor
+    translation_key: energy_produced_x
+    translation_placeholders:
+      x: "2"
+    class: energy
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 114
+        type: integer
+        name: nett
+        mapping:
+          - scale: 100
+  - entity: sensor
+    translation_key: energy_produced_x
+    translation_placeholders:
+      x: "3"
+    class: energy
+    dps:
+      - id: 110
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 115
+        type: integer
+        name: nett
+        mapping:
+          - scale: 100
+  - entity: sensor
+    translation_key: energy_produced_x
+    translation_placeholders:
+      x: "4"
+    class: energy
+    dps:
+      - id: 111
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 116
+        type: integer
+        name: nett
+        mapping:
+          - scale: 100
+  - entity: sensor
+    translation_key: energy_produced_x
+    translation_placeholders:
+      x: "5"
+    class: energy
+    dps:
+      - id: 112
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 117
+        type: integer
+        name: nett
+        mapping:
+          - scale: 100
