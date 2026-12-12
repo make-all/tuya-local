@@ -6,6 +6,9 @@ products:
   - id: qafgqk3ghlw5nqui
     manufacturer: Hydrotherm
     model: Fusion X8
+  - id: tp772eosva4ine2g
+    manufacturer: Omni X
+    model: Glass Lined heat pump
 entities:
   - entity: water_heater
     translation_only_key: hot_water
@@ -21,12 +24,22 @@ entities:
             conditions:
               - dps_val: eco
                 value: eco
+                available: multimode
               - dps_val: standard
                 value: heat_pump
+                available: multimode
               - dps_val: boot
                 value: high_demand
+                available: multimode
               - dps_val: electric
                 value: electric
+                available: multimode
+              # There seems to be a single-mode version that uses "water".
+              # set_operation_mode won't work for this variant, but
+              # turn_off/turn_on should
+              - dps_val: water
+                value: heat_pump
+                hidden: true
       - id: 2
         type: integer
         name: temperature
@@ -42,7 +55,14 @@ entities:
         type: string
         name: work_mode
         hidden: true
-
+      - id: 4
+        type: string
+        name: multimode
+        hidden: true
+        mapping:
+          - dps_val: water
+            value: false
+          - value: true
   - entity: binary_sensor
     class: problem
     category: diagnostic
