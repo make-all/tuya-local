@@ -1,0 +1,106 @@
+name: Vacuum cleaner
+products:
+  - id: VkfXO4Rkkcxlc1Wt
+    manufacturer: eufy
+    model: RoboVac 35C
+entities:
+  - entity: vacuum
+    dps:
+      - id: 1
+        type: boolean
+        name: power
+      - id: 2
+        type: boolean
+        name: activate
+      - id: 3
+        type: string
+        name: direction_control
+        mapping:
+          - dps_val: forward
+            value: forward
+          - dps_val: back
+            value: backward
+          - dps_val: left
+            value: left
+          - dps_val: right
+            value: right
+      - id: 5
+        type: string
+        name: command
+        mapping:
+          - dps_val: auto
+            value: auto
+          - dps_val: SmallRoom
+            value: small_room
+          - dps_val: Spot
+            value: clean_spot
+          - dps_val: edge
+            value: edge
+          - dps_val: Nosweep
+            value: stop
+      - id: 15
+        type: string
+        name: status
+        mapping:
+          - dps_val: Running
+            value: cleaning
+          - dps_val: standby
+            value: standby
+          - dps_val: Sleeping
+            value: sleep
+          - dps_val: Charging
+            value: charging
+          - dps_val: completed
+            value: returning
+          - dps_val: Recharge
+            value: returning
+      - id: 102
+        type: string
+        name: fan_speed
+        mapping:
+          - dps_val: Standard
+            value: Normal
+          - dps_val: Boost_IQ
+            value: Boost IQ
+          - dps_val: Max
+            value: Max
+          - dps_val: No_suction
+            value: "Off"
+      - id: 103
+        type: boolean
+        name: locate
+      - id: 106
+        type: string
+        name: error
+        mapping:
+          - dps_val: no_error
+            value: null
+  - entity: switch
+    name: Auto recharge
+    icon: "mdi:battery-charging"
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: battery
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: "%"
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 106
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: no_error
+            value: false
+          - value: true
+      - id: 106
+        type: string
+        name: description
