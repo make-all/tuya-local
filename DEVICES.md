@@ -186,6 +186,7 @@
 - TroniTechnik Hellnar Klimagerät
 - Trotec PAC-W 2600 SH heat pump
 - TruCool TC1160 air conditioner
+- Turbro Greenland GL14 RV air conditioner
 - Vaco Moby Blue 14 / Arrifana 16 portable heat pump
 - Vivax Cool ACP-12CH35REWI
 - Vivion 300123/4/5 air conditioners
