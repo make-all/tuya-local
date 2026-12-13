@@ -1,0 +1,382 @@
+name: Standing desk
+products:
+  - id: ytr6xsdi1kngw2j1
+    manufacturer: Ergo Control
+entities:
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 6
+        type: boolean
+        name: lock
+  - entity: select
+    name: Units
+    icon: "mdi:ruler"
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: false
+            value: Metric
+          - dps_val: true
+            value: Imperial
+  - entity: button
+    name: Reset
+    icon: "mdi:refresh"
+    category: config
+    dps:
+      - id: 102
+        type: boolean
+        name: button
+  - entity: button
+    translation_key: factory_reset
+    category: config
+    hidden: true
+    dps:
+      - id: 103
+        type: boolean
+        name: button
+  - entity: number
+    name: Maximum height
+    class: distance
+    category: config
+    icon: "mdi:arrow-collapse-up"
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        unit: mm
+        range:
+          min: 500
+          max: 2000
+      - id: 106
+        type: integer
+        name: maximum
+      - id: 107
+        type: integer
+        name: minimum
+  - entity: number
+    name: Minimum height
+    class: distance
+    category: config
+    icon: "mdi:arrow-expand-up"
+    dps:
+      - id: 109
+        type: integer
+        name: value
+        unit: mm
+        range:
+          min: 500
+          max: 2000
+      - id: 106
+        type: integer
+        name: maximum
+      - id: 107
+        type: integer
+        name: minimum
+  - entity: number
+    name: Sensor sensitivity
+    category: config
+    dps:
+      - id: 110
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 8
+  - entity: number
+    name: Up current sensitivity
+    category: config
+    icon: "mdi:current-dc"
+    dps:
+      - id: 111
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 8
+  - entity: number
+    name: Down current sensitivity
+    category: config
+    icon: "mdi:current-dc"
+    dps:
+      - id: 112
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 8
+  - entity: number
+    name: Desktop thickness
+    class: distance
+    category: config
+    icon: "mdi:arrow-expand-vertical"
+    dps:
+      - id: 113
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 50
+        mapping:
+          - step: 5
+            constraint: unit
+            conditions:
+              - dps_val: true
+                range:
+                  min: 0
+                  max: 20
+                scale: 10
+                step: 2
+                value_redirect: inches
+      - id: 101
+        type: boolean
+        name: unit
+        mapping:
+          - dps_val: false
+            value: mm
+          - dps_val: true
+            value: inch
+      - id: 114
+        type: integer
+        name: inches
+        range:
+          min: 0
+          max: 20
+        mapping:
+          - scale: 10
+            step: 2
+  - entity: number
+    name: Standing height
+    class: distance
+    dps:
+      - id: 115
+        type: integer
+        name: value
+        unit: mm
+        range:
+          min: 500
+          max: 2000
+      - id: 108
+        type: integer
+        name: maximum
+      - id: 109
+        type: integer
+        name: minimum
+  - entity: text
+    translation_key: schedule
+    category: config
+    hidden: true
+    dps:
+      - id: 139
+        type: base64
+        optional: true
+        name: value
+  - entity: sensor
+    name: Standing time
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 145
+        type: integer
+        name: sensor
+        unit: min
+        class: measurement
+  - entity: number
+    name: Target standing time
+    category: config
+    class: duration
+    dps:
+      - id: 146
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 1440
+  - entity: button
+    name: Up
+    icon: "mdi:arrow-up-thick"
+    dps:
+      - id: 150
+        type: boolean
+        optional: true
+        name: button
+  - entity: button
+    name: Down
+    icon: "mdi:arrow-down-thick"
+    dps:
+      - id: 151
+        type: boolean
+        optional: true
+        name: button
+  - entity: sensor
+    name: Height
+    class: distance
+    category: diagnostic
+    dps:
+      - id: 152
+        type: integer
+        name: sensor
+        unit: mm
+        class: measurement
+  - entity: select
+    name: Preset function
+    icon: "mdi:content-save-cog"
+    category: config
+    dps:
+      - id: 154
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: false
+            value: Recall
+          - dps_val: true
+            value: Save
+  - entity: button
+    name: Preset 1
+    category: config
+    dps:
+      - id: 155
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: mem1
+            value: true
+  - entity: button
+    name: Preset 2
+    category: config
+    dps:
+      - id: 155
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: mem2
+            value: true
+  - entity: button
+    name: Preset 3
+    category: config
+    dps:
+      - id: 155
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: mem3
+            value: true
+  - entity: button
+    name: Preset 4
+    category: config
+    dps:
+      - id: 155
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: mem4
+            value: true
+  - entity: sensor
+    name: Preset 1
+    class: distance
+    category: diagnostic
+    dps:
+      - id: 159
+        type: base64
+        optional: true
+        mask: "FFFF000000000000"
+        unit: mm
+        name: value
+  - entity: sensor
+    name: Preset 2
+    class: distance
+    category: diagnostic
+    dps:
+      - id: 159
+        type: base64
+        optional: true
+        mask: "0000FFFF00000000"
+        unit: mm
+        name: value
+  - entity: sensor
+    name: Preset 3
+    class: distance
+    category: diagnostic
+    dps:
+      - id: 159
+        type: base64
+        optional: true
+        mask: "00000000FFFF0000"
+        unit: mm
+        name: value
+  - entity: sensor
+    name: Preset 4
+    class: distance
+    category: diagnostic
+    dps:
+      - id: 159
+        type: base64
+        optional: true
+        mask: "000000000000FFFF"
+        unit: mm
+        name: value
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 165
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 165
+        type: bitfield
+        name: fault_code
+      - id: 180
+        type: base64
+        optional: true
+        name: log_1
+      - id: 181
+        type: base64
+        optional: true
+        name: log_2
+      - id: 182
+        type: base64
+        optional: true
+        name: log_3
+      - id: 183
+        type: base64
+        optional: true
+        name: log_4
+  - entity: switch
+    name: App reminder
+    icon: "mdi:message-alert"
+    category: config
+    dps:
+      - id: 174
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Device reminder
+    icon: "mdi:bell-alert"
+    category: config
+    dps:
+      - id: 175
+        type: boolean
+        name: switch
+  - entity: event
+    name: Reminder
+    dps:
+      - id: 176
+        type: boolean
+        name: event
+        mapping:
+          - dps_val: true
+            value: alert
+          - value: false

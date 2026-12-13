@@ -1415,6 +1415,7 @@ port and password.
 - EM3395TY-2 weather station
 - Emax EM3378 Weather Station (selling as Hiper P1 and other rebrands)
 - EPT ultrasonic 3m and TLC2404LS-WL 8m tank level sensor
+- Ergo Control standing desk
 - Eureka ERK-S62 adjustable desk
 - Goldair Platinum SleepSmart electric blanket
 - GratKit filament dryer
