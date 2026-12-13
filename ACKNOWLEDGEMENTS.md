@@ -980,3 +980,4 @@ Further device support has been made with the assistance of users. Please consid
 - [alex-taylor](https://github.com/alex-taylor) for contributing support for Amberglo Media Wall fireplace.
 - [andrewreid](https://github.com/andrewreid) for contributing support for Brilliant 22629/06 60W RGB+W combi controller.
 - [tstirrat](https://github.com/tstirrat) for contributing improvements to Brilliant 22629/06 RGB+W controller.
+- [theskipster](https://github.com/theskipster) for contributing support for GoPool IG1 pool pump.

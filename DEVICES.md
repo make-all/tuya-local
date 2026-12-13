@@ -1418,6 +1418,7 @@ port and password.
 - Ergo Control standing desk
 - Eureka ERK-S62 adjustable desk
 - Goldair Platinum SleepSmart electric blanket
+- GoPool/GoPiscine IG1-1515VS pool pump
 - GratKit filament dryer
 - GZAIR radon gas detector
 - Haier Nayun NY-GS-04 combustible gas alarm
