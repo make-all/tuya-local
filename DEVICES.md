@@ -1453,7 +1453,7 @@ port and password.
 - Moes human presence sensor
 - Moes single outlet water timer
 - Moes smart wake up light alarm clock
-- Momcozy white noise machine (2 variants)
+- Momcozy DreamSync and 2 other sound machines
 - Mustool MT15/MT29 air quality box
 - Nedis WIFIPD10WT pill dispenser
 - Nedis WIFISA10CWT air quality monitor
