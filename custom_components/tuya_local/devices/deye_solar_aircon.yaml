@@ -5,8 +5,6 @@ products:
     model: Solar Aircon
 entities:
   - entity: climate
-    translation_only_key: heater
-    icon: "mdi:air-conditioner"
     dps:
       - id: 2
         name: temperature
@@ -31,12 +29,20 @@ entities:
             value: heat
           - dps_val: wind
             value: fan_only
+      - id: 6
+        name: preset_mode
+        type: boolean
+        mapping:
+          - dps_val: false
+            value: comfort
+          - dps_val: true
+            value: eco
       - id: 22
         type: string
         name: hvac_action
         mapping:
           - dps_val: "off"
-            value: "off"
+            value: idle
           - dps_val: cooling
             value: cooling
           - dps_val: heating
@@ -72,50 +78,59 @@ entities:
           - dps_val: false
             value: "off"
   - entity: switch
-    name: Power
     icon: "mdi:air-conditioner"
     dps:
       - id: 1
         name: switch
         type: boolean
+      - id: 19
+        type: integer
+        name: unknown_19
+        class: measurement
+      - id: 20
+        type: integer
+        name: unknown_20
+      - id: 24
+        type: integer
+        name: unknown_24
+      - id: 106
+        type: integer
+        name: unknown_106
+      - id: 107
+        type: integer
+        name: unknown_107
+      - id: 108
+        type: integer
+        name: unknown_108
+      - id: 109
+        type: integer
+        name: unknown_109
+      - id: 110
+        type: integer
+        name: unknown_110
   - entity: switch
-    name: Eco mode
-    icon: "mdi:leaf-circle"
-    class: switch
-    category: config
-    dps:
-      - id: 6
-        name: switch
-        type: boolean
-  - entity: switch
-    name: Anion
-    icon: "mdi:air-filter"
-    class: switch
+    translation_key: ionizer
     category: config
     dps:
       - id: 9
         name: switch
         type: boolean
   - entity: switch
-    name: Electricity heat
-    class: switch
+    name: Emergency heat
     category: config
     dps:
       - id: 10
         name: switch
         type: boolean
-  - entity: switch
-    name: LED light
-    class: switch
+  - entity: light
+    translation_key: indicator
     category: config
     dps:
       - id: 11
         name: switch
         type: boolean
   - entity: switch
-    name: Sleep
-    icon: "mdi:sleep"
-    class: switch
+    translation_key: sleep
     category: config
     dps:
       - id: 101
@@ -123,79 +138,12 @@ entities:
         type: boolean
   - entity: switch
     name: AC limiter
-    class: switch
     category: config
     dps:
       - id: 112
         name: switch
         type: boolean
   - entity: sensor
-    name: dps_19
-    category: diagnostic
-    dps:
-      - id: 19
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_20
-    category: diagnostic
-    dps:
-      - id: 20
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_24
-    category: diagnostic
-    dps:
-      - id: 24
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_106
-    category: diagnostic
-    dps:
-      - id: 106
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_107
-    category: diagnostic
-    dps:
-      - id: 107
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_108
-    category: diagnostic
-    dps:
-      - id: 108
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_109
-    category: diagnostic
-    dps:
-      - id: 109
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: dps_110
-    category: diagnostic
-    dps:
-      - id: 110
-        type: integer
-        name: sensor
-        class: measurement
-  - entity: sensor
-    name: Power
-    category: diagnostic
     class: power
     dps:
       - id: 111
