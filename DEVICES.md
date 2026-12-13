@@ -351,13 +351,13 @@
 - ProWarm Touch Button S series underfloor heating controller
 - Psmart T436 thermostat
 - Rhino King XNW-AC 3-speed, Smart AC, H7 central HVAC thermostats
+- RTI-Tek T2G, T5E-WF thermostats
 - RYRA TYTE-D1 thermostat with energy monitoring
 - Sajun steam room
 - Salcar T9W thermostat _(likely also Tellur TSH02)_
 - Saswell C16 thermostat _(rebadged as Warmme, Klima and others)_
 - Saswell T29UTW thermostat
 - SimPal TY-130 thermostat switch
-- T5E-WF thermostat
 - Tellur thermostat
 - Teploluxe MCS350 thermostat
 - Tervix Pro Line thermostat

@@ -1,0 +1,428 @@
+name: Thermostat
+products:
+  - id: t3cugk89gnr3sjgj
+    manufacturer: RTI-Tek
+    model: T2G-RC5W
+entities:
+  - entity: climate
+    translation_key: thermostat
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 2
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: manual
+            value: manual
+          - dps_val: auto
+            value: program
+      - id: 16
+        type: integer
+        name: temperature
+        range:
+          min: 50
+          max: 1990
+        mapping:
+          - scale: 10
+            step: 5
+      - id: 19
+        type: integer
+        name: max_temperature
+        mapping:
+          - scale: 10
+      - id: 23
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+      - id: 24
+        type: integer
+        name: current_temperature
+        mapping:
+          - scale: 10
+      - id: 26
+        type: integer
+        name: min_temperature
+        mapping:
+          - scale: 10
+      - id: 36
+        type: string
+        name: hvac_action
+        mapping:
+          - dps_val: open
+            value: heating
+          - dps_val: close
+            value: idle
+      - id: 105
+        type: string
+        name: model
+      - id: 122
+        type: bitfield
+        name: supported_features
+  - entity: switch
+    translation_key: anti_frost
+    category: config
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: number
+    translation_key: maximum_temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 19
+        type: integer
+        name: value
+        range:
+          min: 210
+          max: 930
+        mapping:
+          - scale: 10
+            step: 10
+            constraint: unit
+            conditions:
+              - dps_val: f
+                range:
+                  min: 700
+                  max: 1990
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 23
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: number
+    translation_key: minimum_temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: value
+        range:
+          min: 50
+          max: 200
+        mapping:
+          - scale: 10
+            step: 10
+            constraint: unit
+            conditions:
+              - dps_val: f
+                range:
+                  min: 410
+                  max: 680
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: number
+    translation_key: temperature_calibration
+    class: temperature_delta
+    category: config
+    dps:
+      - id: 27
+        type: integer
+        name: value
+        range:
+          min: -99
+          max: 99
+        mapping:
+          - scale: 10
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: text
+    translation_key: schedule
+    category: config
+    hidden: true
+    dps:
+      - id: 30
+        type: base64
+        optional: true
+        name: value
+  - entity: select
+    name: Schedule type
+    icon: "mdi:calendar-week"
+    category: config
+    dps:
+      - id: 31
+        type: string
+        name: option
+        mapping:
+          - dps_val: 5_2
+            value: Weekdays+Weekend
+          - dps_val: 6_1
+            value: Mon-Sat+Sun
+          - dps_val: 7
+            value: Daily
+  - entity: sensor
+    class: battery
+    dps:
+      - id: 35
+        type: integer
+        name: sensor
+        unit: "%"
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 40
+        type: boolean
+        name: lock
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 45
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 45
+        type: bitfield
+        name: fault_code
+      - id: 45
+        type: bitfield
+        name: description
+        mapping:
+          - dps_val: 0
+            value: ok
+          - dps_val: 1
+            value: Internal sensor fault
+          - dps_val: 2
+            value: External sensor fault
+          - dps_val: 4
+            value: sensor_fault
+          - dps_val: 8
+            value: Low battery
+          - dps_val: 16
+            value: heating_fault
+          - dps_val: 32
+            value: communication_error
+          - dps_val: 64
+            value: Firmware upgrade battery insufficient
+      - id: 128
+        type: integer
+        optional: true
+        name: connection_losses
+  - entity: text
+    name: Backlight settings
+    category: config
+    icon: "mdi:television-ambient-light"
+    hidden: true
+    dps:
+      - id: 106
+        type: base64
+        optional: true
+        name: value
+  - entity: number
+    name: Temperature hysteresis
+    category: config
+    class: temperature_delta
+    icon: "mdi:thermometer-plus"
+    dps:
+      - id: 112
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 100
+        mapping:
+          - scale: 10
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: switch
+    name: Limit floor temperature
+    category: config
+    dps:
+      - id: 115
+        type: boolean
+        name: switch
+  - entity: number
+    name: Floor temperature limit
+    class: temperature
+    category: config
+    dps:
+      - id: 116
+        type: integer
+        name: value
+        range:
+          min: 350
+          max: 800
+        mapping:
+          - scale: 10
+            constraint: unit
+            conditions:
+              - dps_val: f
+                range:
+                  min: 950
+                  max: 1760
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+      - id: 115
+        type: boolean
+        name: available
+  - entity: select
+    name: Temperature sensor
+    icon: "mdi:thermometer"
+    category: config
+    dps:
+      - id: 117
+        type: string
+        name: option
+        mapping:
+          - dps_val: IN
+            value: Internal
+          - dps_val: OUT
+            value: External
+          - dps_val: ALL
+            value: BOTH
+  - entity: sensor
+    name: External temperature
+    class: temperature
+    dps:
+      - id: 118
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 10
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: binary_sensor
+    name: Floor
+    class: heat
+    category: diagnostic
+    dps:
+      - id: 119
+        type: boolean
+        optional: true
+        name: sensor
+      - id: 115
+        type: boolean
+        name: available
+  - entity: sensor
+    name: Floor temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 120
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 10
+      - id: 23
+        type: string
+        name: unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+      - id: 115
+        type: boolean
+        name: available
+  - entity: number
+    name: Linkage delay
+    class: duration
+    category: config
+    dps:
+      - id: 121
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 5
+  - entity: light
+    translation_key: display
+    category: config
+    dps:
+      - id: 125
+        type: string
+        optional: true
+        name: brightness
+        mapping:
+          - dps_val: Low
+            value: 85
+          - dps_val: Medium
+            value: 170
+          - dps_val: High
+            value: 255
+  - entity: select
+    translation_key: timer
+    name: Display timeout
+    category: config
+    dps:
+      - id: 126
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "On"
+            value: continuous
+          - dps_val: "15"
+            value: "15s"
+          - dps_val: "30"
+            value: "30s"
+          - dps_val: "60"
+            value: "1m"
+          - dps_val: "120"
+            value: "2m"
+  - entity: sensor
+    name: Forced heat start
+    class: timestamp
+    category: diagnostic
+    dps:
+      - id: 127
+        type: unixtime
+        optional: true
+        name: sensor
