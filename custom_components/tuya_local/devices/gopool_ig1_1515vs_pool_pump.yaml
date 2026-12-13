@@ -1,7 +1,7 @@
-# GoPool / GoPiscine - https://gopool.ca/products/gopool-ig1-1-65hp-variable-speed-pump-for-inground-pool
+# GoPool / GoPiscine
+# https://gopool.ca/products/gopool-ig1-1-65hp-variable-speed-pump-for-inground-pool
 # Confirmed: IG1-1515VS (IG1 1.65HP Variable Speed)
-# Other GoPool/GoPiscine variable speed pumps with Wi-Fi may be compatible but are untested
-name: GoPool IG1 Variable Speed Pool Pump
+name: Pool pump
 products:
   - id: IG1-1515VS
     manufacturer: GoPool
@@ -18,7 +18,6 @@ entities:
         name: switch
 
   - entity: binary_sensor
-    name: Running
     class: running
     category: diagnostic
     dps:
@@ -27,7 +26,7 @@ entities:
         name: sensor
 
   - entity: number
-    name: Set speed
+    name: Speed
     icon: "mdi:speedometer"
     dps:
       - id: 103
@@ -40,114 +39,71 @@ entities:
         mapping:
           - step: 50
 
-  - entity: number
-    name: Mode 1 start-up time
+  - entity: time
+    name: Mode 1 start
     category: config
-    class: duration
     icon: "mdi:timer-play"
     dps:
       - id: 141
         type: integer
-        name: value
-        unit: h
+        name: hour
         range:
           min: 0
           max: 23
-
-  - entity: number
-    name: Mode 1 start-up time minute
-    category: config
-    class: duration
-    icon: "mdi:timer-play"
-    dps:
       - id: 142
         type: integer
-        name: value
-        unit: min
+        name: minute
         range:
           min: 0
           max: 59
-
-  - entity: number
-    name: Mode 2 start-up time
+  - entity: time
+    name: Mode 2 start
     category: config
-    class: duration
     icon: "mdi:timer-play"
     dps:
       - id: 143
         type: integer
-        name: value
-        unit: h
+        name: hour
         range:
           min: 0
           max: 23
-
-  - entity: number
-    name: Mode 2 start-up time minute
-    category: config
-    class: duration
-    icon: "mdi:timer-play"
-    dps:
       - id: 144
         type: integer
-        name: value
-        unit: min
+        name: minute
         range:
           min: 0
           max: 59
-
-  - entity: number
-    name: Mode 3 start-up time
+  - entity: time
+    name: Mode 3 start
     category: config
-    class: duration
     icon: "mdi:timer-play"
     dps:
       - id: 145
         type: integer
-        name: value
-        unit: h
+        name: hour
         range:
           min: 0
           max: 23
-
-  - entity: number
-    name: Mode 3 start-up time minute
-    category: config
-    class: duration
-    icon: "mdi:timer-play"
-    dps:
       - id: 146
         type: integer
-        name: value
-        unit: min
+        name: minute
         range:
           min: 0
           max: 59
-
-  - entity: number
-    name: Mode 4 start-up time
+  - entity: time
+    name: Mode 4 start
     category: config
-    class: duration
     icon: "mdi:timer-play"
     dps:
       - id: 147
         type: integer
-        name: value
-        unit: h
+        name: hour
         range:
           min: 0
           max: 23
-
-  - entity: number
-    name: Mode 4 start-up time minute
-    category: config
-    class: duration
-    icon: "mdi:timer-play"
-    dps:
       - id: 148
         type: integer
-        name: value
-        unit: min
+        name: minute
         range:
           min: 0
           max: 59
@@ -269,7 +225,6 @@ entities:
           max: 24
 
   - entity: binary_sensor
-    name: Alarm
     class: problem
     category: diagnostic
     dps:
@@ -301,9 +256,7 @@ entities:
           - step: 50
 
   - entity: sensor
-    name: Power
     class: power
-    category: diagnostic
     dps:
       - id: 191
         type: integer
