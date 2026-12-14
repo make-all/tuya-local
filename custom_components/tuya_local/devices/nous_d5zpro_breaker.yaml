@@ -1,4 +1,4 @@
-name: NOUS D5Z Pro
+name: Circuit breaker
 products:
   - id: "t9ffmdin"
     name: Nous D5Z Pro
@@ -151,7 +151,7 @@ entities:
         unit: C
         class: measurement
   - entity: sensor
-    name: Leakage current
+    translation_key: leakage_current
     class: current
     category: diagnostic
     dps:
@@ -178,7 +178,7 @@ entities:
         mapping:
           - scale: 100
   - entity: sensor
-    name: Status
+    translation_key: status
     class: enum
     category: diagnostic
     dps:
@@ -187,7 +187,7 @@ entities:
         name: sensor
         mapping:
           - dps_val: "0"
-            value: "StandBy"
+            value: "standby"
           - dps_val: "1"
             value: "Consumption"
           - dps_val: "2"
