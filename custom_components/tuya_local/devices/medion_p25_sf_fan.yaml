@@ -2,7 +2,7 @@ name: Fan
 products:
   - id: udqi9qir8xu7fxmd
     manufacturer: Medion
-    model: P25 SF (MD100144)
+    model: P25 SF
 entities:
   - entity: fan
     translation_key: fan_with_presets
@@ -125,60 +125,36 @@ entities:
           - dps_val: true
             value: false
 
-  - entity: switch
-    translation_key: Child safety lock
-    icon: mdi:lock
+  - entity: lock
+    translation_key: child_lock
     category: config
     dps:
       - id: 14
         type: boolean
-        name: switch
-        mapping:
-          - dps_val: true
-            value: true
-          - dps_val: false
-            value: false
+        name: lock
 
-  - entity: switch
-    translation_key: Display
-    icon: mdi:display
+  - entity: light
+    translation_key: display
     category: config
     dps:
       - id: 101
         type: boolean
         name: switch
-        mapping:
-          - dps_val: false
-            value: false
-          - dps_val: true
-            value: true
 
-  - entity: switch
-    translation_key: Ambient light
-    icon: mdi:lightbulb
+  - entity: light
+    translation_key: ambient_light
     category: config
     dps:
       - id: 15
         type: boolean
         name: switch
-        mapping:
-          - dps_val: true
-            value: true
-          - dps_val: false
-            value: false
-
-  - entity: select
-    translation_key: Brightness
-    icon: mdi:brightness-6
-    category: config
-    dps:
       - id: 103
         type: string
-        name: option
+        name: brightness
         mapping:
           - dps_val: "Low"
-            value: "Low"
+            value: 85
           - dps_val: "Medium"
-            value: "Medium"
+            value: 170
           - dps_val: "High"
-            value: "High"
+            value: 255
