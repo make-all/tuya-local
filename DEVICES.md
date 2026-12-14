@@ -132,6 +132,7 @@
 - Daizuki heat pump
 - Della air conditioner
 - De'Longhi Pinguino portable air conditioner
+- Deye solar air conditioner
 - Duux Blizzard and North portable air conditioners
 - Eberg Cooly C35HD
 - Eberg Qubo Q40HD
