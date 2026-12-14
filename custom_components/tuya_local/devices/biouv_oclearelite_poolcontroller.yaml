@@ -1,0 +1,614 @@
+name: Pool controller
+products:
+  - id: lhcbtuxe1lydxhg3
+    manufacturer: Bio-UV
+    model: O'Clear Elite Connect
+entities:
+  - entity: sensor
+    class: ph
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: number
+    class: ph
+    category: config
+    dps:
+      - id: 102
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 650
+          max: 820
+        mapping:
+          - scale: 100
+            step: 5
+  - entity: number
+    class: ph
+    name: Low pH alert
+    category: config
+    dps:
+      - id: 103
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 570
+          max: 710
+        mapping:
+          - scale: 100
+            step: 5
+  - entity: number
+    class: ph
+    name: High pH alert
+    category: config
+    dps:
+      - id: 104
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 750
+          max: 930
+        mapping:
+          - scale: 100
+            step: 5
+  - entity: number
+    class: ph
+    name: pH calibration
+    category: config
+    dps:
+      - id: 105
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 650
+          max: 850
+        mapping:
+          - scale: 100
+            step: 5
+  - entity: select
+    name: Pump pH
+    class: enum
+    category: config
+    dps:
+      - id: 107
+        type: string
+        name: option
+        mapping:
+          - dps_val: Aucune
+            value: neutral
+          - dps_val: Ph_Moins
+            value: "-"
+          - dps_val: Ph_Plus
+            value: "+"
+  - entity: sensor
+    name: ORP
+    class: voltage
+    dps:
+      - id: 108
+        type: integer
+        name: sensor
+        unit: mV
+        class: measurement
+  - entity: number
+    name: ORP
+    category: config
+    class: voltage
+    dps:
+      - id: 109
+        type: integer
+        optional: true
+        name: value
+        unit: mV
+        range:
+          min: 350
+          max: 900
+        mapping:
+          - step: 5
+  - entity: number
+    name: Low ORP alert
+    category: config
+    class: voltage
+    dps:
+      - id: 110
+        type: integer
+        optional: true
+        name: value
+        unit: mV
+        range:
+          min: 250
+          max: 500
+        mapping:
+          - step: 5
+  - entity: number
+    name: ORP calibration
+    category: config
+    class: voltage
+    dps:
+      - id: 111
+        type: integer
+        optional: true
+        name: value
+        unit: mV
+        range:
+          min: 250
+          max: 650
+        mapping:
+          - step: 5
+  - entity: sensor
+    name: Electrolysis state
+    class: enum
+    translation_key: status
+    category: diagnostic
+    dps:
+      - id: 112
+        type: string
+        optional: true
+        name: sensor
+        mapping:
+          - dps_val: "OFF"
+            value: "off"
+          - dps_val: "ON"
+            value: "on"
+          - dps_val: VOLET
+            value: covered
+          - dps_val: BOOST
+            value: boost
+          - dps_val: VOLET_CONTACT
+            value: cover_detected
+  - entity: sensor
+    name: Salinity
+    dps:
+      - id: 113
+        type: integer
+        name: sensor
+        unit: g/l
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: number
+    name: Low salinity alert
+    category: config
+    dps:
+      - id: 114
+        type: integer
+        optional: true
+        name: value
+        unit: g/l
+        range:
+          min: 25
+          max: 40
+        mapping:
+          - scale: 10
+  - entity: number
+    name: Salinity calibration
+    category: config
+    dps:
+      - id: 115
+        type: integer
+        optional: true
+        name: value
+        unit: g/l
+        range:
+          min: 5
+          max: 70
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 116
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: number
+    name: Low temperature alert
+    category: config
+    class: temperature
+    dps:
+      - id: 117
+        type: integer
+        optional: true
+        name: value
+        unit: C
+        range:
+          min: 140
+          max: 200
+        mapping:
+          - scale: 10
+  - entity: number
+    translation_key: temperature_calibration
+    category: config
+    class: temperature
+    dps:
+      - id: 118
+        type: integer
+        optional: true
+        name: value
+        unit: C
+        range:
+          min: 150
+          max: 350
+        mapping:
+          - scale: 10
+  - entity: number
+    name: Production rate
+    category: config
+    icon: "mdi:signal"
+    dps:
+      - id: 119
+        type: integer
+        optional: true
+        name: value
+        unit: "%"
+        range:
+          min: 0
+          max: 100
+        mapping:
+          - step: 5
+  - entity: number
+    name: Covered production rate
+    category: config
+    icon: "mdi:signal-cellular-1"
+    dps:
+      - id: 120
+        type: integer
+        optional: true
+        name: value
+        unit: "%"
+        range:
+          min: 5
+          max: 50
+        mapping:
+          - step: 5
+  - entity: number
+    name: Normal production rate
+    category: config
+    icon: "mdi:signal-cellular-2"
+    dps:
+      - id: 121
+        type: integer
+        optional: true
+        name: value
+        unit: "%"
+        range:
+          min: 5
+          max: 100
+        mapping:
+          - step: 5
+  - entity: number
+    name: Boost duration
+    category: config
+    class: duration
+    dps:
+      - id: 122
+        type: integer
+        optional: true
+        name: value
+        unit: h
+        precision: 0
+        range:
+          min: 0
+          max: 86400
+        mapping:
+          - scale: 3600
+            step: 3600
+  - entity: number
+    name: UV power
+    category: config
+    icon: "mdi:sun-wireless"
+    dps:
+      - id: 123
+        type: integer
+        optional: true
+        name: value
+        unit: "%"
+        range:
+          min: 5
+          max: 100
+        mapping:
+          - step: 5
+  - entity: binary_sensor
+    name: UV lamp
+    category: diagnostic
+    dps:
+      - id: 124
+        type: boolean
+        optional: true
+        name: sensor
+  - entity: time
+    name: Smart time
+    category: diagnostic
+    dps:
+      - id: 125
+        type: integer
+        optional: true
+        readonly: true
+        name: second
+  - entity: select
+    name: Treatment unit
+    icon: "mdi:cogs"
+    category: config
+    dps:
+      - id: 126
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: SALT
+            value: Salt only
+          - dps_val: REGUL_PH
+            value: pH regulator
+          - dps_val: REGUL_UV
+            value: UV regulator
+          - dps_val: REGUL4
+            value: Multifunction
+      - id: 127
+        type: bitfield
+        optional: true
+        name: options
+      - id: 136
+        type: string
+        optional: true
+        name: api_mode
+        mapping:
+          - dps_val: Utilisateur
+            value: User
+          - dps_val: Expert
+            value: Expert
+          - dps_val: Prod
+            value: Factory
+  - entity: select
+    name: Filtration mode
+    translation_key: mode
+    category: config
+    dps:
+      - id: 128
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "OFF"
+            value: "off"
+          - dps_val: "ON"
+            value: manual
+          - dps_val: AUTO
+            value: auto
+  - entity: time
+    name: Filtration start 1
+    category: config
+    dps:
+      - id: 129
+        type: integer
+        optional: true
+        name: minute
+        range:
+          min: 0
+          max: 1439
+        mapping:
+          - step: 15
+  - entity: time
+    name: Filtration end 1
+    category: config
+    dps:
+      - id: 130
+        type: integer
+        optional: true
+        name: minute
+        range:
+          min: 0
+          max: 1439
+        mapping:
+          - step: 15
+  - entity: time
+    name: Filtration start 2
+    category: config
+    dps:
+      - id: 131
+        type: integer
+        optional: true
+        name: minute
+        range:
+          min: 0
+          max: 1439
+        mapping:
+          - step: 15
+  - entity: time
+    name: Filtration end 2
+    category: config
+    dps:
+      - id: 132
+        type: integer
+        optional: true
+        name: minute
+        range:
+          min: 0
+          max: 1439
+        mapping:
+          - step: 15
+  - entity: time
+    category: config
+    dps:
+      - id: 133
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: number
+    name: Spotlight timer
+    class: duration
+    translation_key: timer
+    category: config
+    dps:
+      - id: 134
+        type: integer
+        optional: true
+        name: value
+        unit: min
+        range:
+          min: 15
+          max: 480
+        mapping:
+          - step: 15
+  - entity: number
+    class: temperature
+    category: config
+    dps:
+      - id: 135
+        type: integer
+        optional: true
+        name: value
+        unit: C
+        range:
+          min: 0
+          max: 500
+        mapping:
+          - scale: 10
+  - entity: text
+    name: Code
+    category: config
+    icon: "mdi:form-textbox-password"
+    hidden: true
+    dps:
+      - id: 137
+        type: string
+        optional: true
+        sensitive: true
+        name: value
+  - entity: select
+    translation_key: heat_pump_mode
+    category: config
+    dps:
+      - id: 138
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "OFF"
+            value: "off"
+          - dps_val: "ON"
+            value: "on"
+          - dps_val: "ASSERVIE"
+            value: linked
+  - entity: select
+    name: Spotlight
+    translation_key: light_mode
+    dps:
+      - id: 139
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "OFF"
+            value: "off"
+          - dps_val: "ON"
+            value: "on"
+          - dps_val: MINUTEUR
+            value: timer
+  - entity: select
+    name: Regulation
+    category: config
+    dps:
+      - id: 140
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: AUTO
+            value: Auto
+          - dps_val: MAITRE
+            value: Controller
+          - dps_val: PH_12
+            value: "12 hour pH"
+          - dps_val: PH_24
+            value: "24 hour pH"
+          - dps_val: ORP_PH_12H
+            value: "12 hour pH+ORP"
+          - dps_val: ORP_PH_24H
+            value: "24 hour pH+ORP"
+  - entity: number
+    name: Alarm 1 priority
+    category: config
+    icon: "mdi:bell"
+    dps:
+      - id: 141
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 31
+  - entity: number
+    name: Alarm 2 priority
+    category: config
+    icon: "mdi:bell"
+    dps:
+      - id: 142
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 31
+  - entity: number
+    name: Aux output state
+    category: config
+    icon: "mdi:export"
+    hidden: true
+    dps:
+      - id: 143
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 3
+  - entity: number
+    name: Sync
+    category: config
+    icon: "mdi:sync"
+    hidden: true
+    dps:
+      - id: 144
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 255
+  - entity: number
+    name: Data 1
+    category: config
+    icon: "mdi:data-matrix"
+    hidden: true
+    dps:
+      - id: 144
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 255
+  - entity: number
+    name: Data 2
+    category: config
+    icon: "mdi:data-matrix"
+    hidden: true
+    dps:
+      - id: 144
+        type: integer
+        optional: true
+        name: value
+        range:
+          min: 0
+          max: 255
