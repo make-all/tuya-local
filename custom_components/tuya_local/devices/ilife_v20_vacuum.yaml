@@ -3,6 +3,9 @@ products:
   - id: mphbe14dfodk8cz2
     manufacturer: ILIFE
     model: V20
+  - id: 1h3gf4y7gt3eytpt
+    manufacturer: Enboya
+    model: DL30 Pro
 entities:
   - entity: vacuum
     dps:
@@ -132,8 +135,6 @@ entities:
         mapping:
           - dps_val: forward
             value: forward
-          - dps_val: not_use
-            value: not use
           - dps_val: turn_left
             value: left
           - dps_val: turn_right
@@ -142,6 +143,12 @@ entities:
             value: stop
           - dps_val: exit
             value: exit
+          - dps_val: not_use
+            value: null
+            hidden: true
+          - dps_val: "null"
+            value: null
+            hidden: true
       - id: 14
         type: string
         optional: true
@@ -464,7 +471,14 @@ entities:
         name: sensor
         mapping:
           - dps_val: 0
-            value: false
+            value: true
+            mapping:
+              - constraint: extended_fault_code
+                conditions:
+                  - dps_val: 0
+                    value: false
+                  - dps_val: null
+                    value: false
           - value: true
       - id: 28
         type: bitfield
@@ -535,6 +549,15 @@ entities:
             value: kit_lidar
           - dps_val: 536870912
             value: kit_water_pump
+      - id: 101
+        type: bitfield
+        optional: true
+        name: extended_fault_code
+      - id: 128
+        type: string
+        optional: true
+        # event would be better, but these are just numeric codes with unknown meaning
+        name: message_report
   - entity: text
     name: Command
     category: config
