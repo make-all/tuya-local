@@ -8,6 +8,9 @@ products:
   - id: asgmtdjvhragxx24
     manufacturer: Costway
     model: FP10351GB-WH
+  - id: hxkra8hcddf4mzpa
+    manufacturer: Hantech
+    model: A016-09KR2/A
 entities:
   - entity: climate
     dps:
@@ -51,6 +54,15 @@ entities:
             value: low
           - dps_val: high
             value: high
+      - id: 15
+        type: string
+        optional: true
+        name: swing_mode
+        mapping:
+          - dps_val: "on"
+            value: "on"
+          - dps_val: "off"
+            value: "off"
       - id: 107
         type: integer
         name: temp_set_f
