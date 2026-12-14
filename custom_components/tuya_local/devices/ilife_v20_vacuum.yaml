@@ -472,13 +472,12 @@ entities:
         mapping:
           - dps_val: 0
             value: true
-            mapping:
-              - constraint: extended_fault_code
-                conditions:
-                  - dps_val: 0
-                    value: false
-                  - dps_val: null
-                    value: false
+            constraint: extended_fault_code
+            conditions:
+              - dps_val: 0
+                value: false
+              - dps_val: null
+                value: false
           - value: true
       - id: 28
         type: bitfield
@@ -556,7 +555,7 @@ entities:
       - id: 128
         type: string
         optional: true
-        # event would be better, but these are just numeric codes with unknown meaning
+        # event would be better, but just numeric codes with unknown meaning
         name: message_report
   - entity: text
     name: Command
