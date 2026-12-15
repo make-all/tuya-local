@@ -139,6 +139,11 @@ class TuyaLocalDevice(object):
         if self._api.parent:
             # Retries cause problems for other children of the parent device
             self._api.parent.set_socketRetryLimit(1)
+        # Don't strip spaces from values and keys. tinytuya by default runs
+        # replace(" ", "") on json encoded data it sends to the device. This is
+        # clearly wrong, but they have taken an overly conservative approach to
+        # fixing it by making the fix "opt-in".
+        self._api.set_preserve_spaces(True)
 
         self._refresh_task = None
         self._protocol_configured = protocol_version
