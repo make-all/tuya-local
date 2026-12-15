@@ -218,11 +218,8 @@ class TuyaLocalDevice(object):
         self._children.clear()
         self._force_dps.clear()
         if self._refresh_task:
-            # Prevent any internal tinytuya retries
-            self._api.set_socketRetryLimit(0)
             self._api.set_socketPersistent(False)
             if self._api.parent:
-                self._api.parent.set_socketRetryLimit(0)
                 self._api.parent.set_socketPersistent(False)
             await self._refresh_task
         _LOGGER.debug("Monitor loop for %s stopped", self.name)
