@@ -3,6 +3,9 @@ products:
   - id: zqypumy8ot4clzyi
     manufacturer: Loratap
     model: QCSC420W
+  - id: i382gszua2beohty
+    manufacturer: Loratap
+    model: SC420W-EU
 entities:
   - entity: cover
     name: Curtain 1
@@ -122,10 +125,12 @@ entities:
     name: Calibration 1
     category: config
     icon: "mdi:toggle-switch"
+    hidden: true
     dps:
       - id: 3
         name: option
         type: string
+        optional: true
         mapping:
           - dps_val: "start"
             value: start
@@ -135,10 +140,12 @@ entities:
     name: Calibration 2
     category: config
     icon: "mdi:toggle-switch"
+    hidden: true
     dps:
       - id: 6
         name: option
         type: string
+        optional: true
         mapping:
           - dps_val: "start"
             value: start
