@@ -1,9 +1,11 @@
-name: "ProBreeze Bladeless Tower Fan"
+name: Tower fan
 products:
   - id: yrzylxax1qspdgpp
+    manufacturer: ProBreeze
+    model: Bladeless
 entities:
   - entity: fan
-    translation_only_key: fan_with_presets
+    translation_key: fan_with_presets
     dps:
       - id: 1
         type: boolean
@@ -30,14 +32,16 @@ entities:
           min: 1
           max: 6
   - entity: light
-    name: Display light
-    icon: "mdi:led-on"
+    translation_key: display
     dps:
       - id: 106
         type: boolean
         name: switch
         mapping:
-          - invert: true
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
   - entity: switch
     name: Sound
     icon: "mdi:volume-high"
@@ -46,4 +50,7 @@ entities:
         type: boolean
         name: switch
         mapping:
-          - invert: true
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
