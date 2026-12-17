@@ -11,6 +11,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Fetch code
+        allow-unsafe-pr-checkout: true
         uses: actions/checkout@v7
       - name: Label and comment PR
         uses: boschresearch/pr-size-labeler@v5
