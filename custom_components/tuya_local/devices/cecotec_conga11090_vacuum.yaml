@@ -97,7 +97,7 @@ entities:
         name: switch
   - entity: select
     name: Water level
-    icon: mdi:water
+    icon: "mdi:water"
     category: config
     dps:
       - id: 10
@@ -113,7 +113,7 @@ entities:
             value: high
   - entity: button
     name: Reset map
-    icon: mdi:map-marker-remove
+    icon: "mdi:map-marker-remove"
     category: config
     dps:
       - id: 13
@@ -199,7 +199,7 @@ entities:
           min: 0
           max: 9000
   - entity: button
-    name: Reset filter
+    translation_key: filter_reset
     category: config
     dps:
       - id: 22
@@ -218,6 +218,14 @@ entities:
         range:
           min: 0
           max: 9000
+      - id: 40
+        type: string
+        optional: true
+        name: available
+        mapping:
+          - dps_val: installed
+            value: true
+          - value: false
   - entity: button
     name: Reset mop cloth
     category: config
@@ -226,9 +234,16 @@ entities:
         type: boolean
         optional: true
         name: button
+      - id: 40
+        type: string
+        optional: true
+        name: available
+        mapping:
+          - dps_val: installed
+            value: true
+          - value: false
   - entity: switch
-    name: Do not disturb
-    icon: mdi:sleep
+    translation_key: do_not_disturb
     category: config
     dps:
       - id: 25
@@ -274,7 +289,7 @@ entities:
         name: fault_code
   - entity: number
     name: Number of cleans
-    icon: mdi:robot-vacuum
+    icon: "mdi:robot-vacuum"
     category: config
     dps:
       - id: 37
@@ -286,7 +301,7 @@ entities:
           max: 4
   - entity: switch
     name: Auto dust collection
-    icon: mdi:trash-can
+    icon: "mdi:trash-can"
     category: config
     dps:
       - id: 38
@@ -300,29 +315,12 @@ entities:
         type: boolean
         name: switch
 
-  # Mop presence. This model reports the literal value "installed", and the
-  # same-generation Gadnic AC800 config (opn3uutjlhbeojab) maps the same
-  # datapoint as a mop sensor with exactly that enum.
-  - entity: binary_sensor
-    name: Mop installed
-    icon: mdi:water-plus
-    category: diagnostic
-    dps:
-      - id: 40
-        type: string
-        optional: true
-        name: sensor
-        mapping:
-          - dps_val: installed
-            value: true
-          - value: false
-
   # DP 45 and 48 are booleans this unit reports. Their names are inherited from
   # the same-generation Gadnic AC800 config; that the DPs are boolean here is
   # verified, what they *do* is not, so both are optional.
   - entity: switch
     name: Auto boost
-    icon: mdi:car-turbocharger
+    icon: "mdi:car-turbocharger"
     category: config
     dps:
       - id: 45
@@ -331,10 +329,18 @@ entities:
         name: switch
   - entity: switch
     name: Y-shape mop mode
-    icon: mdi:vector-square
+    icon: "mdi:vector-square"
     category: config
     dps:
       - id: 48
         type: boolean
         optional: true
         name: switch
+      - id: 40
+        type: string
+        optional: true
+        name: available
+        mapping:
+          - dps_val: installed
+            value: true
+          - value: false
