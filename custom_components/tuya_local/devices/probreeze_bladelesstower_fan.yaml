@@ -1,0 +1,55 @@
+name: Tower fan
+products:
+  - id: yrzylxax1qspdgpp
+    manufacturer: ProBreeze
+    model: Bladeless
+entities:
+  - entity: fan
+    translation_key: fan_with_presets
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 3
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: normal
+            value: normal
+          - dps_val: rhythm
+            value: nature
+          - dps_val: sleep
+            value: sleep
+          - dps_val: smart
+            value: auto
+      - id: 101
+        type: boolean
+        name: oscillate
+      - id: 102
+        type: integer
+        name: speed
+        range:
+          min: 1
+          max: 6
+  - entity: light
+    translation_key: display
+    dps:
+      - id: 106
+        type: boolean
+        name: switch
+        mapping:
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
+  - entity: switch
+    translation_key: sound
+    dps:
+      - id: 28
+        type: boolean
+        name: switch
+        mapping:
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
