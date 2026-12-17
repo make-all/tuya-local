@@ -480,7 +480,7 @@
 - Princess Smart air cooler
 - Princess Smart Tower fan
 - Prism+ Oasis Pro ceiling fan with RGBCCT light
-- Pro Breeze AirFlo 43" pedestal fan
+- Pro Breeze 40" Bladeless tower and AirFlo 43" pedestal fans
 - Pureborne HTF1001 tower fan
 - Qiachip QI-FLRC-1 ceiling fan with light
 - Reiga ceiling fans with and without light
