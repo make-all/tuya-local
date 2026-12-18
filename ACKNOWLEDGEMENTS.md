@@ -983,3 +983,4 @@ Further device support has been made with the assistance of users. Please consid
 - [theskipster](https://github.com/theskipster) for contributing support for GoPool IG1 pool pump.
 - [WGrobler](https://github.com/WGrobler) for contributing support for Deye solar air conditioner.
 - [cmurken](https://github.com/cmurken) for contributing support for Pro Breeze 40" Bladeless tower fan.
+- [WebWire-NL](https://github.com/WebWire-NL) for contributing support for Cecotec Conga 11090 Spin Revolution Home&Wash mopping vacuum.
