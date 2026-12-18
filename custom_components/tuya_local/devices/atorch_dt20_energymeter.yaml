@@ -200,7 +200,7 @@ entities:
           - dps_val: display_off
             value: "Off"
   - entity: number
-    name: Full-charge voltage endpoint
+    name: Charged threshold
     category: config
     class: voltage
     dps:
@@ -230,7 +230,7 @@ entities:
         mapping:
           - scale: 100
   - entity: number
-    name: Empty-charge voltage endpoint
+    name: Empty threshold
     category: config
     class: voltage
     dps:
@@ -246,8 +246,8 @@ entities:
           - scale: 100
   - entity: number
     category: config
-    name: Mini measure amp
-    icon: "mdi:resize-bottom-right"
+    name: 
+    class: current
     dps:
       - id: 121
         type: integer
@@ -258,7 +258,6 @@ entities:
           max: 99
   - entity: sensor
     class: energy_storage
-    name: Remaining energy
     dps:
       - id: 123
         name: sensor
@@ -361,10 +360,6 @@ entities:
         optional: true
         name: description
         mapping:
-          - dps_val: null
-            value: ok
-          - dps_val: ""
-            value: ok
           - dps_val: "off"
             value: ok
           - dps_val: ovp
