@@ -268,7 +268,7 @@ class TuyaLocalLock(TuyaLocalEntity, LockEntity):
             raise ValueError("Code must be 8 ASCII characters")
         validity = int(time())
         msg = bytearray()
-        msg += (7).to_bytes(3, "big")  # valid + member ID
+        msg += (65536 + 7).to_bytes(3, "big")  # valid + member ID
         # start and end times. 5 minute allowance each way for clock drift
         msg += (validity - 300).to_bytes(4, "big")
         msg += (validity + 300).to_bytes(4, "big")
