@@ -770,13 +770,10 @@ class TuyaLocalDevice(object):
 
     def _get_pending_updates(self):
         now = time()
-        # sort pending updates according to their API identifier
-        pending_updates_sorted = sorted(
-            self._pending_updates.items(), key=lambda x: int(x[0])
-        )
+        # filter out any sent and timed out updates
         self._pending_updates = {
             key: value
-            for key, value in pending_updates_sorted
+            for key, value in self._pending_updates.items()
             if not value["sent"]
             or now - value.get("updated_at", 0) < self._FAKE_IT_TIMEOUT
         }
