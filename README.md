@@ -27,7 +27,7 @@ easier to set up using that, or another more recent fork, as an alternative.
 
 
 ---
-
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 Installation is easiest via the Marketplace, which is the best place to get third-party
@@ -37,6 +37,7 @@ repository](https://www.home-assistant.io/integrations/marketplace/#custom-repos
 the integration will be available to install like any other.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=make-all&repository=tuya-local&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -170,6 +171,8 @@ expose them as one way devices (send only) except in learning mode,
 if they expose them at all locally. In general, Tuya IR hubs are only
 useful for HA's built in IR support, not for any Tuya features such as their
 predefined (cloud only) device database, or climate device simulation.
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Contributing
 
@@ -310,9 +313,14 @@ Many pet feeders expose an encoded **Meal plan** setting via a text entity. By d
 
 ## Contributing
 
-Beyond contributing device configs, here are some areas that could benefit from more hands:
+In the age of AI, maintainers can quickly become overwhelmed with automated PRs.
 
-1. Unit tests. This integration is mostly unit-tested thanks to the upstream project, but there are a few more to complete. Focus on unit tests is on python code, the current coverage is summarised in reports on github, but to get full coverage details you can run the tests yourself.
-2. Once unit tests are complete, the next task is to properly evaluate against the Home Assistant quality scale.
-3. Discovery. Local discovery is currently limited to finding the IP address in the cloud assisted config. Performing discovery in background would allow notifications to be raised when new devices are noticed on the network, and would provide a productKey for the manual config method to use when matching device configs.
+This project welcomes human-in-the-loop contributions. Contributions directly from agents using the GitHub API are likely to be immediately closed.
+
+## Roadmap
+
+- Separation of devices and code. When this integration was started, I expected that maybe around 100 - 200 device configs would be needed, then growth would slow down. With the number of distinct configs approaching 2000, the rate of new Tuya based devices appearing only seems to be accelerating. Maintaining this as a single project is too much work for a single maintainer, but unfortunately the nature of the integration is that 90% of contributions are from first-time contributors and once a contributor has all their own devices working, they seldom stay around. Current thinking is to maintain the Python source as a single project with the same attention to quality as current, and split device configs into a separate project that can have multiple "quality streams" - the same controlled high quality curated device list as now, or a branch that is community maintained, or bleeding edge that accepts even low quality "works for me" contributions.
+- Communication rewrite. Initially this project started with the code of a goldair-climate integration that supported three devices from one brand. The basic communications were not designed to scale to many devices, and hub/sub device support was bolted on after the fact. tinytuya started an async branch that looked promising as a base for the rewrite, but that has stalled, so a rewrite around the tinytuya multi-device monitor class may be a more short term solution.
+- Config flow rewrite. This has also had a few bolt-on additions over the years, and there are now new HA features that might streamline this further, and the communication rewrite may lead to some more changes to the way devices are configured. With local discovery now a feature, this should be the primary flow for adding new devices, but since it was a late addition the primary flow is still the fully manual one.
+<!-- ha-marketplace:exclude-end -->
 
