@@ -29,17 +29,25 @@ entities:
         type: integer
         name: temperature
         range:
-          min: 5
-          max: 40
+          min: 50
+          max: 400
         mapping:
           - scale: 10
+            step: 10
+            constraint: temperature_unit
+            conditions:
+              - dps_val: f
+                value_redirect: temperature_f
+                range:
+                  min: 410
+                  max: 1040
       - id: 17
         type: integer
         name: temperature_f
         hidden: true
         range:
-          min: 41
-          max: 104
+          min: 410
+          max: 1040
         mapping:
           - scale: 10
             step: 10
@@ -48,6 +56,10 @@ entities:
         name: current_temperature
         mapping:
           - scale: 10
+            constraint: temperature_unit
+            conditions:
+              - dps_val: f
+                value_redirect: current_temperature_f
       - id: 29
         type: integer
         name: current_temperature_f
@@ -58,10 +70,9 @@ entities:
         type: string
         name: temperature_unit
         mapping:
-          - dps_val: c
-            value: C
           - dps_val: f
             value: F
+          - value: C
       - id: 2
         type: string
         name: preset_mode
@@ -176,6 +187,7 @@ entities:
   - entity: button
     translation_key: factory_reset
     category: config
+    hidden: true
     dps:
       - id: 39
         type: boolean
@@ -195,3 +207,16 @@ entities:
       - id: 45
         type: bitfield
         name: fault_code
+
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 23
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
