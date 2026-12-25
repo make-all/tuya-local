@@ -111,6 +111,11 @@ entities:
             value: flushing
           - dps_val: 8
             value: no_use
+          - value: unknown
+      - id: 21
+        type: bitfield
+        optional: true
+        name: raw_value
   - entity: binary_sensor
     class: problem
     category: diagnostic
@@ -222,9 +227,16 @@ entities:
     translation_key: tank_full
     category: diagnostic
     dps:
+      - id: 21
+        type: bitfield
+        optional: true
+        mapping:
+          - dps_val: 1
+            value: true
+          - value: false
       - id: 109
         type: boolean
-        name: sensor
+        name: warehouse_full_switch
   - entity: switch
     translation_key: motion_detection
     category: diagnostic
