@@ -3,6 +3,9 @@ products:
   - id: 3r8gc33pnqsxfe1g
     manufacturer: Quoya
     model: MC08
+  - id: xl3wqazcyvolagco
+    manufacturer: Zemismart
+    model: Chain motor
 entities:
   - entity: cover
     class: blind
@@ -37,27 +40,9 @@ entities:
           min: 0
           max: 100
       - id: 7
-        name: action
+        name: work_state
         type: string
         optional: true
-        persist: false
-        mapping:
-          - dps_val: opening
-            value: opening
-            constraint: current_position
-            conditions:
-              - dps_val: 0
-                value: opened
-              - dps_val: null
-                value: null
-          - dps_val: closing
-            value: closing
-            constraint: current_position
-            conditions:
-              - dps_val: 100
-                value: closed
-              - dps_val: null
-                value: null
   - entity: select
     translation_key: timer
     category: config
