@@ -985,3 +985,4 @@ Further device support has been made with the assistance of users. Please consid
 - [cmurken](https://github.com/cmurken) for contributing support for Pro Breeze 40" Bladeless tower fan.
 - [WebWire-NL](https://github.com/WebWire-NL) for contributing support for Cecotec Conga 11090 Spin Revolution Home&Wash mopping vacuum.
 - [doaelectronics-coder](https://github.com/doaelectronics-coder) for contributing improvements to Atorch DT20HBW.
+- [zomk3](https://github.com/zomk3) for contributing improvements to communication robustness.
