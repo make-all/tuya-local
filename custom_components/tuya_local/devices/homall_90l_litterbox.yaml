@@ -127,6 +127,8 @@ entities:
         mapping:
           - dps_val: 0
             value: false
+          - dps_val: 16
+            value: false
           - dps_val: null
             value: false
           - value: true
@@ -227,12 +229,12 @@ entities:
     translation_key: tank_full
     category: diagnostic
     dps:
-      - id: 21
+      - id: 22
         type: bitfield
         optional: true
         name: sensor
         mapping:
-          - dps_val: 1
+          - dps_val: 16
             value: true
           - value: false
       - id: 109
@@ -240,7 +242,7 @@ entities:
         name: warehouse_full_switch
   - entity: switch
     translation_key: motion_detection
-    category: diagnostic
+    category: config
     dps:
       - id: 110
         type: boolean
