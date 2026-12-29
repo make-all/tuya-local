@@ -1,0 +1,47 @@
+name: Gas alarm
+products:
+  - id: sclatjo1jqscmwwe
+    manufacturer: LDA Technology
+    model: ACJ-620W
+entities:
+  - entity: binary_sensor
+    class: gas
+    dps:
+      - id: 1
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: alarm
+            value: true
+          - value: false
+  - entity: sensor
+    name: Gas leak
+    icon: "mdi:fire-circle"
+    dps:
+      - id: 2
+        type: integer
+        name: sensor
+        unit: "% LEL"
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 11
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 11
+        type: bitfield
+        name: fault_code
+  - entity: button
+    name: Mute alarm
+    dps:
+      - id: 16
+        type: boolean
+        name: button
