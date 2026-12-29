@@ -105,11 +105,12 @@ class TuyaLocalInfrared(TuyaLocalEntity, InfraredEmitterEntity):
 
     def _package_multi_dp_send(self, command: str) -> dict:
         """Package the command for a multi DP send"""
-        return {
-            f"{self._command_dp.id}": "send_ir",
-            f"{self._type_dp.id}": 0,
-            f"{self._send_dp.id}": command,
-        }
+        # Use the dps mappings, as some devices need a different control value.
+        dps = self._command_dp.get_values_to_set(self._device, "send_ir")
+        dps |= self._send_dp.get_values_to_set(self._device, command, dps)
+        if self._type_dp:
+            dps |= self._type_dp.get_values_to_set(self._device, 0, dps)
+        return dps
 
 
 # Used to send legacy remote learned commands via infrared entities.
