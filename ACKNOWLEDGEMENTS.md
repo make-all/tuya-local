@@ -986,3 +986,4 @@ Further device support has been made with the assistance of users. Please consid
 - [WebWire-NL](https://github.com/WebWire-NL) for contributing support for Cecotec Conga 11090 Spin Revolution Home&Wash mopping vacuum.
 - [doaelectronics-coder](https://github.com/doaelectronics-coder) for contributing improvements to Atorch DT20HBW.
 - [zomk3](https://github.com/zomk3) for contributing improvements to communication robustness.
+- [fastiuk](https://github.com/fastiuk) for contributing improvements to infrared platform for non-standard IR controllers.
