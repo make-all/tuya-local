@@ -71,8 +71,12 @@ def _async_get_diagnostics(
 def redact_dps(device: TuyaLocalDevice, dps: dict[str, Any]) -> dict[str, Any]:
     """Redact any sensitive data from a list of dps"""
     sensitive = []
-    for entity in device._children:
-        for dp in entity._config.dps():
+    first_entity = device._children[0] if device._children else None
+    if first_entity:
+        device_config = first_entity._config._device
+
+    for entity in device_config.all_entities():
+        for dp in entity.dps():
             if dp.sensitive:
                 sensitive.append(dp.id)
     return {k: (REDACTED if k in sensitive else v) for (k, v) in dps.items()}
