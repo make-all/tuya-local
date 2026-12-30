@@ -1,6 +1,6 @@
 """Tests for diagnostics platform"""
 
-from unittest.mock import Mock, MagicMock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 from homeassistant.components.diagnostics import REDACTED
