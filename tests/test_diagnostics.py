@@ -1,6 +1,6 @@
 """Tests for diagnostics platform"""
 
-from unittest.mock import Mock
+from unittest.mock import Mock, MagicMock
 
 import pytest
 from homeassistant.components.diagnostics import REDACTED
@@ -79,8 +79,10 @@ async def test_diagnostic_redaction(hass):
     )
     m_device = Mock()
     m_entity = Mock()
+    mock_device_config = Mock()
+    mock_device_config.all_entities = MagicMock()
     config = TuyaEntityConfig(
-        Mock(),
+        mock_device_config,
         {
             "entity": "sensor",
             "dps": [
@@ -98,6 +100,7 @@ async def test_diagnostic_redaction(hass):
             ],
         },
     )
+    mock_device_config.all_entities().__iter__.return_value = [config]
     m_entity._config = config
     m_device._api_protocol_version_index = 0
     m_device._children = [m_entity]
@@ -119,8 +122,10 @@ EXAMPLE_SNAPSHOT = "example-not-real-snapshot-data"
 
 def _device_with_sensitive_dp(dp_name: str, dp_value: str):
     """Build a device with one entity whose dp `dp_name` is sensitive."""
+    mock_device_config = Mock()
+    mock_device_config.all_entities = MagicMock()
     config = TuyaEntityConfig(
-        Mock(),
+        mock_device_config,
         {
             "entity": "lock",
             "dps": [
@@ -129,6 +134,7 @@ def _device_with_sensitive_dp(dp_name: str, dp_value: str):
             ],
         },
     )
+    mock_device_config.all_entities().__iter__.return_value = [config]
     m_entity = Mock()
     m_entity._config = config
     m_device = Mock()
