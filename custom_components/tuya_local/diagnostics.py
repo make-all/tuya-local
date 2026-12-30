@@ -82,10 +82,6 @@ def redact_dps(device: TuyaLocalDevice, dps: dict[str, Any]) -> dict[str, Any]:
 
         return {k: (REDACTED if k in sensitive else v) for (k, v) in dps.items()}
     else:
-        _LOGGER.info(
-            "No entities enabled for device %s, redacting all dps to be safe",
-            device.name,
-        )
         return {k: REDACTED for k in dps.keys()}
 
 
