@@ -75,11 +75,18 @@ def redact_dps(device: TuyaLocalDevice, dps: dict[str, Any]) -> dict[str, Any]:
     if first_entity:
         device_config = first_entity._config._device
 
-    for entity in device_config.all_entities():
-        for dp in entity.dps():
-            if dp.sensitive:
-                sensitive.append(dp.id)
-    return {k: (REDACTED if k in sensitive else v) for (k, v) in dps.items()}
+        for entity in device_config.all_entities():
+            for dp in entity.dps():
+                if dp.sensitive:
+                    sensitive.append(dp.id)
+
+        return {k: (REDACTED if k in sensitive else v) for (k, v) in dps.items()}
+    else:
+        _LOGGER.info(
+            "No entities enabled for device %s, redacting all dps to be safe",
+            device.name,
+        )
+        return {k: REDACTED for k in dps.keys()}
 
 
 def redact_entity(
