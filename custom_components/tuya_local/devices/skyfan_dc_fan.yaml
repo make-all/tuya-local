@@ -17,10 +17,22 @@ entities:
         mapping:
           - dps_val: smart
             value: smart
+            available: std_modes
           - dps_val: nature
             value: nature
+            available: std_modes
           - dps_val: sleep
             value: sleep
+            available: std_modes
+          - dps_val: ECO
+            value: nature
+            available: capitalized_modes
+          - dps_val: Normal
+            value: normal
+            available: capitalized_modes
+          - dps_val: Sleep
+            value: sleep
+            available: capitalized_modes
       - id: 3
         type: integer
         name: speed
@@ -31,6 +43,24 @@ entities:
       - id: 8
         type: string
         name: direction
+      - id: 2
+        type: string
+        optional: true
+        name: std_modes
+        mapping:
+          - value: true
+            conditions:
+              - dps_val: [ECO, Normal, Sleep]
+                value: false
+      - id: 2
+        type: string
+        optional: true
+        name: capitalized_modes
+        mapping:
+          - value: false
+            conditions:
+              - dps_val: [ECO, Normal, Sleep]
+                value: true
   - entity: select
     translation_key: timer
     category: config
