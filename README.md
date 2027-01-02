@@ -176,21 +176,10 @@ predefined (cloud only) device database, or climate device simulation.
 
 ## Contributing
 
+Please take a moment to read the [contributor guidelines](https://github.com/make-all/tuya-local/blob/main/CONTRIBUTING.md) before contributing to this project.
+
 Documentation on building a device configuration file is in [/custom_components/tuya_local/devices/README.md](https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/README.md)
 
-If your device is not listed, you can find the information required to add a configuration for it in the following locations:
-
-1. When attempting to add the device, if it is not supported, you will either get a message saying the device cannot be recognised at all, or you will be offered a list of devices that are partial matches. You can cancel the process at this point, and look in the Home Assistant log - there should be a message there containing the current data points (dps) returned by the device.
-2. If you have signed up for [iot.tuya.com](https://iot.tuya.com/), you should have access to the API Explorer under "Cloud". Under "Device Control" there is a function called "Query Things Data Model", which returns the dp id in addition to range information that is needed for integer and enum data types.
-
-If you file an issue to request support for a new device, please include the following information:
-
-1. Logs from this integration showing the LOCAL DPS actually received from the device.
-2. Identification of the device, such as model and brand name.
-3. As much information on the datapoints you can gather using the above methods.
-4. If manuals or webpages are available online, links to those help understand how to interpret the technical info above - even if they are not in English automatic translations can help, or information in them may help to identify identical devices sold under other brands in other countries that do have English or more detailed information available.
-
-If you submit a pull request, please understand that the config file naming and details of the configuration may get modified before release - for example if your name was too generic, I may rename it to a more specific name, or conversely if the device appears to be generic and sold under many brands, I may change the brand specific name to something more general.  So it may be necessary to remove and re-add your device once it has been integrated into a release.
 
 ---
 
